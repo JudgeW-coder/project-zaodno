@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Заодно — бытовые услуги вместе с соседями | ЖК «Домашний»</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238CD3CD'/%3E%3Cpath d='M0 58 C 30 68, 65 32, 100 44 L 100 100 L 0 100 Z' fill='%232A9D94'/%3E%3Cpath d='M0 54 C 30 64, 65 28, 100 40' stroke='%23FFFFFF' stroke-width='6' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,9 +27,24 @@
       <nav class="nav" aria-label="Основная навигация">
         <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Главная</button>
         <button class="nav-btn" data-tab="order" onclick="switchTab('order')">Заказать услуги</button>
-        <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">Профиль</button>
         <button class="nav-btn nav-btn-master" data-tab="master" onclick="switchTab('master')">Кабинет мастера</button>
       </nav>
+
+      <div class="header-actions">
+        <!-- Переключатель темы -->
+        <button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
+          <span class="theme-thumb">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+        </button>
+
+        <!-- Профиль (прикреплён справа) -->
+        <button type="button" id="header-profile-btn" class="profile-chip nav-btn" data-tab="profile" onclick="switchTab('profile')">
+          <span class="profile-chip-label">Личный кабинет</span>
+          <span class="profile-chip-avatar" id="header-profile-avatar">↗</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -73,17 +89,34 @@
         <h2>Как работает «Заодно»</h2>
         <div class="steps-grid">
           <div class="step-card">
-            <div class="step-num">1</div>
+            <div class="step-top">
+              <span class="step-pill">Шаг 01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </span>
+            </div>
             <h3>Выберите услугу и корпус</h3>
             <p>Отметьте нужные задачи — от мелкого ремонта до химчистки. Система сразу покажет, едет ли мастер в ваш дом.</p>
           </div>
+
           <div class="step-card">
-            <div class="step-num">2</div>
+            <div class="step-top">
+              <span class="step-pill">Шаг 02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+            </div>
             <h3>Присоединитесь к выезду</h3>
             <p>Выберите свободный временной слот. Не нужно ни с кем договариваться в домовом чате — сервис всё распределит сам.</p>
           </div>
+
           <div class="step-card">
-            <div class="step-num">3</div>
+            <div class="step-top">
+              <span class="step-pill">Шаг 03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              </span>
+            </div>
             <h3>Получите скидку до 20%</h3>
             <p>Чем больше соседей в одном выезде, тем ниже цена для каждого. Оплата — строго за свой заказ после выполнения.</p>
           </div>
@@ -101,64 +134,26 @@
         <div id="visits-grid" class="visits-grid"></div>
       </div>
 
-      <!-- Блок доверия: Проверенные мастера и отзывы -->
+      <!-- Блок доверия: Карусель мастеров и отзывов -->
       <div class="section-block">
-        <h2>Проверенные мастера и отзывы соседей</h2>
-        <p class="muted">Все исполнители проходят проверку документов и работают по фиксированному прайсу.</p>
-
-        <div class="trust-grid">
-          <div class="card master-card">
-            <div class="master-head">
-              <div class="avatar">АП</div>
-              <div class="master-info">
-                <div class="master-name">Александр Петров</div>
-                <div class="master-badges">
-                  <span class="verified-badge">✓ Проверен</span>
-                  <span class="rating-pill">★ 4,9 · 86 заказов</span>
-                </div>
-                <div class="small-note">Мойка и регулировка окон</div>
-              </div>
-            </div>
-            <p class="review-text">«Приехал точно в 11:30 после соседа с 9-го этажа. Окна чистые, скидка 15% сработала автоматически. Очень удобно!»</p>
-            <div class="review-author">— Марина, Корпус 1</div>
+        <div class="carousel-header">
+          <div>
+            <h2>Проверенные мастера и отзывы соседей</h2>
+            <p class="muted">Все исполнители проходят проверку документов и работают по фиксированному прайсу.</p>
           </div>
-
-          <div class="card master-card">
-            <div class="master-head">
-              <div class="avatar">ИК</div>
-              <div class="master-info">
-                <div class="master-name">Игорь Ковалёв</div>
-                <div class="master-badges">
-                  <span class="verified-badge">✓ Проверен</span>
-                  <span class="rating-pill">★ 5,0 · 114 заказов</span>
-                </div>
-                <div class="small-note">Муж на час, электрика</div>
-              </div>
-            </div>
-            <p class="review-text">«На Авито никто не хотел ехать ради двух розеток, а тут мастер за один день обошёл 4 квартиры в нашем подъезде. Заплатил 1 440 ₽.»</p>
-            <div class="review-author">— Денис, Корпус 3</div>
-          </div>
-
-          <div class="card master-card">
-            <div class="master-head">
-              <div class="avatar">СВ</div>
-              <div class="master-info">
-                <div class="master-name">Сергей Волков</div>
-                <div class="master-badges">
-                  <span class="verified-badge">✓ Проверен</span>
-                  <span class="rating-pill">★ 4,8 · 62 заказа</span>
-                </div>
-                <div class="small-note">Химчистка и кондиционеры</div>
-              </div>
-            </div>
-            <p class="review-text">«Не пришлось никого уговаривать в домовом чате — просто выбрала слот на 15:00 и оплатила только свой диван.»</p>
-            <div class="review-author">— Ольга, Корпус 2</div>
+          <div class="carousel-controls">
+            <button type="button" class="carousel-btn" onclick="moveReviews(-1)" aria-label="Предыдущий отзыв">←</button>
+            <button type="button" class="carousel-btn" onclick="moveReviews(1)" aria-label="Следующий отзыв">→</button>
           </div>
         </div>
+
+        <div class="carousel-viewport" id="reviews-viewport">
+            <div id="reviews-track" class="carousel-track"></div>
+          </div>
       </div>
 
-    <!-- FAQ -->
-    <div class="section-block" id="faq-section">
+      <!-- FAQ -->
+      <div class="section-block" id="faq-section">
         <h2>Частые вопросы</h2>
         <div class="faq-list">
           <div class="faq-item">
@@ -308,11 +303,9 @@
               </div>
             </div>
 
+            <div id="summary-selected-list" class="summary-selected-list"></div>
+
             <div class="summary-lines">
-              <div class="summary-line">
-                <span>Выбрано услуг:</span>
-                <span id="summary-count">0</span>
-              </div>
               <div class="summary-line">
                 <span>Обычная цена:</span>
                 <span id="summary-base-price">0 ₽</span>
@@ -482,9 +475,10 @@
     </div>
   </footer>
 
-  <!-- Всплывающее уведомление -->
-   <!-- Плавающая кнопка «Наверх» -->
+  <!-- Плавающая кнопка «Наверх» -->
   <button id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="Наверх">↑</button>
+
+  <!-- Всплывающее уведомление -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>

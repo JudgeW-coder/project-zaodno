@@ -70,11 +70,66 @@ const SERVICES = [
   
   const ALL_SLOTS = ['10:00', '11:30', '13:00', '15:00', '16:30', '18:00'];
   
+  // 5 отзывов и мастеров для карусели
+  const REVIEWS = [
+    {
+      name: 'Александр Петров',
+      bg: '#E6F6F5',
+      color: '#1F7A73',
+      rating: '4,9',
+      orders: '86 заказов',
+      spec: 'Мойка и регулировка окон',
+      text: '«Приехал точно в 11:30 после соседа с 9-го этажа. Окна чистые, скидка 15% сработала автоматически. Очень удобно!»',
+      author: '— Марина, Корпус 1'
+    },
+    {
+      name: 'Игорь Ковалёв',
+      bg: '#E0F2FE',
+      color: '#0369A1',
+      rating: '5,0',
+      orders: '114 заказов',
+      spec: 'Муж на час, электрика',
+      text: '«На Авито никто не хотел ехать ради двух розеток, а тут мастер за один день обошёл 4 квартиры в нашем подъезде. Заплатил 1 440 ₽.»',
+      author: '— Денис, Корпус 3'
+    },
+    {
+      name: 'Елена Морозова',
+      bg: '#FCE7F3',
+      color: '#BE185D',
+      rating: '4,9',
+      orders: '73 заказа',
+      spec: 'Химчистка мебели и матрасов',
+      text: '«Не пришлось никого уговаривать в домовом чате — просто выбрала слот на 15:00 и оплатила только свой диван со скидкой.»',
+      author: '— Ольга, Корпус 2'
+    },
+    {
+      name: 'Сергей Волков',
+      bg: '#FEF3C7',
+      color: '#B45309',
+      rating: '4,8',
+      orders: '62 заказа',
+      spec: 'Обслуживание кондиционеров',
+      text: '«Почистил сплит-систему за 35 минут, всё аккуратно и без грязи. Вместе с соседями вышло на 760 ₽ дешевле обычного.»',
+      author: '— Артём, Корпус 2'
+    },
+    {
+      name: 'Наталья Соколова',
+      bg: '#EDE9FE',
+      color: '#6D28D9',
+      rating: '5,0',
+      orders: '95 заказов',
+      spec: 'Поверка счётчиков воды',
+      text: '«Вся процедура заняла 15 минут, документы сразу внесли в реестр Аршин. Скидка 20% порадовала, будем заказывать ещё.»',
+      author: '— Светлана, Корпус 4'
+    }
+  ];
+  
   // Состояние приложения
   let selectedBuildingKey = 'korpus-1';
   let selectedServices = new Set();
   let selectedSlot = null;
   let currentUser = null;
+  let reviewStartIndex = 0;
   let userOrders = [
     {
       id: 101,
@@ -89,11 +144,21 @@ const SERVICES = [
   ];
   
   document.addEventListener('DOMContentLoaded', () => {
+    initTheme();
+  updateHeaderProfile();
     renderHomeVisits();
+    initReviewsCarousel();
+    startCarouselAutoplay();
+  
+    const viewportEl = document.getElementById('reviews-viewport');
+    if (viewportEl) {
+      viewportEl.addEventListener('mouseenter', stopCarouselAutoplay);
+      viewportEl.addEventListener('mouseleave', startCarouselAutoplay);
+    }
+  
     renderServicesList();
     updateOrderCalculation();
   
-    // Закрытие кастомного дропдауна при клике вне его
     document.addEventListener('click', (e) => {
       const dropdown = document.getElementById('building-dropdown');
       if (dropdown && !dropdown.contains(e.target)) {
@@ -127,13 +192,18 @@ const SERVICES = [
     updateOrderCalculation();
   }
   
-  // Переключение вкладок и навигация
+  // Навигация
   function switchTab(tabName) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
   
     document.getElementById(`tab-${tabName}`).classList.add('active');
-    document.querySelector(`.nav-btn[data-tab="${tabName}"]`).classList.add('active');
+    document.querySelector(`.nav-btn[data-tab="${tabName}"]`)?.classList.add('active');
+  
+    if (tabName === 'order') {
+      autofillOrderForm();
+    }
+  
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   
@@ -155,7 +225,7 @@ const SERVICES = [
     return 0;
   }
   
-  // Рендер карточек ближайших выездов на главной
+  // Карточки ближайших выездов на главной
   function renderHomeVisits() {
     const grid = document.getElementById('visits-grid');
     grid.innerHTML = '';
@@ -177,10 +247,11 @@ const SERVICES = [
             <span class="visit-badge">Скидка -${nextDiscount}%</span>
           </div>
           <h3 style="margin-top: 10px;">${service.name}</h3>
-          <div class="visit-meta">📅 ${data.date}</div>
         </div>
   
         <div class="visit-footer">
+          <div class="visit-date-pill">${data.date}</div>
+  
           <div class="tracker-header" style="font-size: 13px;">
             <span>Набор соседей</span>
             <strong>${data.existingNeighbors} из 4</strong>
@@ -215,6 +286,133 @@ const SERVICES = [
     switchTab('order');
   }
   
+  // Карусель отзывов и SVG-аватарки
+function getInitials(fullName) {
+    return fullName
+      .split(' ')
+      .map(part => part[0])
+      .join('')
+      .toUpperCase();
+  }
+  
+  let carouselTimer = null;
+let carouselPos = 2; // старт на первых реальных карточках (2 клона слева)
+let isCarouselMoving = false;
+
+function createReviewCard(item) {
+  const card = document.createElement('div');
+  card.className = 'card master-card';
+  card.innerHTML = `
+    <div class="master-head">
+      <div class="avatar-initials" style="background: ${item.bg}; color: ${item.color};">
+        ${getInitials(item.name)}
+      </div>
+      <div class="master-info">
+        <div class="master-name">${item.name}</div>
+        <div class="master-badges">
+          <span class="verified-badge">✓ Проверен</span>
+          <span class="rating-pill">★ ${item.rating} · ${item.orders}</span>
+        </div>
+        <div class="small-note">${item.spec}</div>
+      </div>
+    </div>
+    <p class="review-text">${item.text}</p>
+    <div class="review-author">${item.author}</div>
+  `;
+  return card;
+}
+
+function initReviewsCarousel() {
+  const track = document.getElementById('reviews-track');
+  if (!track) return;
+  track.innerHTML = '';
+
+  // 2 клона в начале + 5 реальных + 3 клона в конце для бесшовного цикла
+  const items = [
+    REVIEWS[REVIEWS.length - 2],
+    REVIEWS[REVIEWS.length - 1],
+    ...REVIEWS,
+    REVIEWS[0],
+    REVIEWS[1],
+    REVIEWS[2]
+  ];
+
+  items.forEach(item => track.appendChild(createReviewCard(item)));
+  carouselPos = 2;
+  updateCarouselPosition(false);
+
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track || e.propertyName !== 'transform') return;
+    isCarouselMoving = false;
+
+    if (carouselPos >= REVIEWS.length + 2) {
+      carouselPos = 2;
+      updateCarouselPosition(false);
+    } else if (carouselPos < 2) {
+      carouselPos = REVIEWS.length + 1;
+      updateCarouselPosition(false);
+    }
+  });
+}
+
+function updateCarouselPosition(animate = true) {
+  const track = document.getElementById('reviews-track');
+  if (!track || !track.children.length) return;
+
+  const isMobile = window.innerWidth <= 860;
+  const gap = 20;
+  const cardWidth = track.children[0].getBoundingClientRect().width;
+  const shift = carouselPos * (cardWidth + gap);
+
+  if (!animate) {
+    track.classList.add('no-transition');
+  } else {
+    track.classList.remove('no-transition');
+  }
+
+  track.style.transform = `translateX(-${shift}px)`;
+
+  const centerIdx = isMobile ? carouselPos : carouselPos + 1;
+  Array.from(track.children).forEach((card, i) => {
+    card.classList.toggle('is-center', i === centerIdx);
+  });
+
+  if (!animate) {
+    // принудительный reflow, чтобы отмена анимации применилась мгновенно
+    track.offsetHeight;
+    track.classList.remove('no-transition');
+  }
+}
+
+function moveReviews(step) {
+  if (isCarouselMoving) return;
+  isCarouselMoving = true;
+  carouselPos += step;
+  updateCarouselPosition(true);
+  startCarouselAutoplay();
+}
+
+function startCarouselAutoplay() {
+  stopCarouselAutoplay();
+  carouselTimer = setInterval(() => {
+    if (!isCarouselMoving) {
+      isCarouselMoving = true;
+      carouselPos += 1;
+      updateCarouselPosition(true);
+    }
+  }, 3000);
+}
+
+function stopCarouselAutoplay() {
+  if (carouselTimer) {
+    clearInterval(carouselTimer);
+    carouselTimer = null;
+  }
+}
+
+window.addEventListener('resize', () => updateCarouselPosition(false));
+
+  // Список услуг
   function renderServicesList() {
     const container = document.getElementById('services-list');
     container.innerHTML = '';
@@ -273,6 +471,7 @@ const SERVICES = [
     });
   }
   
+  // Расчёт стоимости и детализация выбранных услуг
   function updateOrderCalculation() {
     const building = BUILDING_DATA[selectedBuildingKey];
     const totalParticipants = building.existingNeighbors + 1;
@@ -287,18 +486,32 @@ const SERVICES = [
   
     renderSlots(building.busySlots);
   
+    const selectedListEl = document.getElementById('summary-selected-list');
     let basePrice = 0;
-    selectedServices.forEach(id => {
-      const s = SERVICES.find(item => item.id === id);
-      if (s) basePrice += s.price;
-    });
+  
+    if (selectedServices.size === 0) {
+      selectedListEl.innerHTML = `<div class="summary-empty">Услуги пока не выбраны</div>`;
+    } else {
+      selectedListEl.innerHTML = '';
+      selectedServices.forEach(id => {
+        const s = SERVICES.find(item => item.id === id);
+        if (!s) return;
+        basePrice += s.price;
+        const row = document.createElement('div');
+        row.className = 'summary-selected-item';
+        row.innerHTML = `
+          <span class="summary-selected-name">${s.name}</span>
+          <span class="summary-selected-price">${s.price.toLocaleString('ru-RU')} ₽</span>
+        `;
+        selectedListEl.appendChild(row);
+      });
+    }
   
     const discountRub = Math.round(basePrice * (discountPct / 100));
     const finalPrice = basePrice - discountRub;
   
     document.getElementById('summary-neighbors').textContent = `${totalParticipants} (вы + ${building.existingNeighbors} сос.)`;
     document.getElementById('discount-progress').style.width = `${Math.min(totalParticipants * 25, 100)}%`;
-    document.getElementById('summary-count').textContent = selectedServices.size;
     document.getElementById('summary-base-price').textContent = `${basePrice.toLocaleString('ru-RU')} ₽`;
     document.getElementById('summary-discount-pct').textContent = discountPct;
     document.getElementById('summary-discount-rub').textContent = `-${discountRub.toLocaleString('ru-RU')} ₽`;
@@ -442,6 +655,8 @@ const SERVICES = [
   }
   
   function renderProfile() {
+    updateHeaderProfile();
+    autofillOrderForm();
     const guestBlock = document.getElementById('profile-guest');
     const userBlock = document.getElementById('profile-user');
   
@@ -495,9 +710,9 @@ const SERVICES = [
     toast.classList.remove('hidden');
     setTimeout(() => toast.classList.add('hidden'), 3200);
   }
-
+  
   // Плавное раскрытие FAQ
-function toggleFaq(button) {
+  function toggleFaq(button) {
     const item = button.closest('.faq-item');
     item.classList.toggle('open');
   }
@@ -512,3 +727,50 @@ function toggleFaq(button) {
       btn.classList.remove('visible');
     }
   });
+
+  // Переключение светлой и тёмной темы
+function initTheme() {
+    const saved = localStorage.getItem('zaodno-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+  }
+  
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('zaodno-theme', next);
+  }
+  
+  // Обновление кнопки профиля справа в шапке
+  function updateHeaderProfile() {
+    const btn = document.getElementById('header-profile-btn');
+    const label = btn?.querySelector('.profile-chip-label');
+    const avatar = document.getElementById('header-profile-avatar');
+    if (!btn || !label || !avatar) return;
+  
+    if (currentUser) {
+      btn.classList.add('logged-in');
+      label.textContent = currentUser.name;
+      avatar.textContent = currentUser.name.trim()[0].toUpperCase();
+    } else {
+      btn.classList.remove('logged-in');
+      label.textContent = 'Личный кабинет';
+      avatar.textContent = '↗';
+    }
+  }
+  
+  // Автоподстановка имени и телефона в форму заказа, если пользователь вошёл
+  function autofillOrderForm() {
+    if (!currentUser) return;
+    const nameInput = document.getElementById('client-name');
+    const phoneInput = document.getElementById('client-phone');
+  
+    if (nameInput && !nameInput.value.trim()) {
+      nameInput.value = currentUser.name;
+      clearFieldError('client-name');
+    }
+    if (phoneInput && !phoneInput.value.trim()) {
+      phoneInput.value = currentUser.phone;
+      clearFieldError('client-phone');
+    }
+  }
