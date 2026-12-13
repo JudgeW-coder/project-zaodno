@@ -77,9 +77,10 @@
   }
   
   .header-inner {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
+    gap: 16px;
     height: 70px;
   }
   
@@ -88,6 +89,8 @@
     align-items: center;
     gap: 12px;
     cursor: pointer;
+    justify-self: start;
+    white-space: nowrap;
   }
   
   .logo-title {
@@ -106,7 +109,8 @@
   .nav {
     display: flex;
     gap: 8px;
-    flex-wrap: wrap;
+    justify-self: center;
+    white-space: nowrap;
   }
   
   .nav-btn {
@@ -119,6 +123,7 @@
     color: var(--muted);
     cursor: pointer;
     transition: 0.2s;
+    white-space: nowrap;
   }
   
   .nav-btn:hover {
@@ -134,7 +139,7 @@
   .nav-btn-master {
     border: 1px dashed var(--border);
   }
-  
+
   /* Вкладки */
   .tab-content {
     display: none;
@@ -1217,6 +1222,13 @@
   }
   
   @media (max-width: 860px) {
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      padding: 12px 0;
+      gap: 10px;
+    }
     .carousel-track .master-card {
       flex: 0 0 100%;
       opacity: 1;
@@ -1227,12 +1239,14 @@
     }
   }
 
-  /* Правый блок шапки: тема + профиль */
+ /* Правый блок шапки: тема + профиль */
 .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: end;
+  white-space: nowrap;
+}
   
   /* Тумблер переключения темы */
   .theme-toggle {

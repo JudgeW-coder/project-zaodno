@@ -205,6 +205,9 @@ const SERVICES = [
     if (tabName === 'order') {
       autofillOrderForm();
     }
+    if (tabName === 'home') {
+      setTimeout(() => updateCarouselPosition(false), 20);
+    }
   
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -300,7 +303,6 @@ function getInitials(fullName) {
   
   let carouselTimer = null;
 let carouselPos = 2; // старт на первых реальных карточках (2 клона слева)
-let isCarouselMoving = false;
 
 function createReviewCard(item) {
   const card = document.createElement('div');
@@ -330,7 +332,6 @@ function initReviewsCarousel() {
   if (!track) return;
   track.innerHTML = '';
 
-  // 2 клона в начале + 5 реальных + 3 клона в конце для бесшовного цикла
   const items = [
     REVIEWS[REVIEWS.length - 2],
     REVIEWS[REVIEWS.length - 1],
@@ -346,7 +347,6 @@ function initReviewsCarousel() {
 
   track.addEventListener('transitionend', (e) => {
     if (e.target !== track || e.propertyName !== 'transform') return;
-    isCarouselMoving = false;
 
     if (carouselPos >= REVIEWS.length + 2) {
       carouselPos = 2;
@@ -365,6 +365,8 @@ function updateCarouselPosition(animate = true) {
   const isMobile = window.innerWidth <= 860;
   const gap = 20;
   const cardWidth = track.children[0].getBoundingClientRect().width;
+  if (!cardWidth) return;
+
   const shift = carouselPos * (cardWidth + gap);
 
   if (!animate) {
@@ -381,28 +383,24 @@ function updateCarouselPosition(animate = true) {
   });
 
   if (!animate) {
-    // принудительный reflow, чтобы отмена анимации применилась мгновенно
     track.offsetHeight;
     track.classList.remove('no-transition');
   }
 }
 
-function moveReviews(step) {
-  if (isCarouselMoving) return;
-  isCarouselMoving = true;
-  carouselPos += step;
-  updateCarouselPosition(true);
-  startCarouselAutoplay();
-}
-
 function startCarouselAutoplay() {
   stopCarouselAutoplay();
   carouselTimer = setInterval(() => {
-    if (!isCarouselMoving) {
-      isCarouselMoving = true;
-      carouselPos += 1;
-      updateCarouselPosition(true);
+    const homeTab = document.getElementById('tab-home');
+    if (document.hidden || !homeTab || !homeTab.classList.contains('active')) return;
+
+    carouselPos += 1;
+    if (carouselPos > REVIEWS.length + 2) {
+      carouselPos = 2;
+      updateCarouselPosition(false);
+      return;
     }
+    updateCarouselPosition(true);
   }, 3000);
 }
 
@@ -808,77 +806,157 @@ function autofillOrderForm() {
     }
   }
 
-  // Мультиязычность (RU / EN)
+// Мультиязычность (RU / EN)
 let currentLang = 'ru';
 
 const TEXT_MAP_EN = {
+  // Шапка и навигация
   'ЖК «Домашний»': 'Domashniy RC',
   'Главная': 'Home',
   'Заказать услуги': 'Book Services',
   'Кабинет мастера': 'Master Dashboard',
   'Личный кабинет': 'Sign In',
+  'Исполнителям': 'For Pros',
+
+  // Главная — Hero
   'ЖК «Домашний» • 150+ жителей уже экономят': 'Domashniy RC • 150+ neighbors already saving',
   'Бытовые услуги со скидкой до 20%, когда мастер едет к соседям': 'Home services up to 20% off when a pro visits your neighbors',
+  'Мы объединяем небольшие заявки жителей вашего корпуса в один выезд мастера. Исполнитель не тратит время на дорогу и рекламу — а вы экономите без самостоятельного сбора соседей и лишних переписок.': 'We group small requests from residents in your building into a single pro visit. Pros save on travel and ads — and you save money without organizing neighbors yourself.',
   'Выбрать услуги и рассчитать цену': 'Choose services & calculate',
   'Смотреть выезды в ЖК': 'View upcoming visits',
   'Пример выгоды в вашем корпусе': 'Savings example in your building',
   'Мойка окон + регулировка': 'Window cleaning + adjustment',
   'Обычный вызов': 'Standard call',
   'С 3 соседями (-20%)': 'With 3 neighbors (-20%)',
+  'Каждый заказывает удобное время и оплачивает только свой чек. Если соседи не наберутся — мастер всё равно приедет по обычной цене.': 'Everyone picks their own time slot and pays only for their own order. If no neighbors join, the pro still comes at the standard rate.',
+
+  // Как это работает
   'Как работает «Заодно»': 'How Zaodno works',
   'Шаг 01': 'Step 01',
   'Шаг 02': 'Step 02',
   'Шаг 03': 'Step 03',
   'Выберите услугу и корпус': 'Choose service & building',
+  'Отметьте нужные задачи — от мелкого ремонта до химчистки. Система сразу покажет, едет ли мастер в ваш дом.': 'Select the tasks you need — from minor repairs to dry cleaning. The system will immediately show if a pro is already heading to your building.',
   'Присоединитесь к выезду': 'Join a scheduled visit',
+  'Выберите свободный временной слот. Не нужно ни с кем договариваться в домовом чате — сервис всё распределит сам.': 'Pick an available time slot. No need to coordinate in the building chat — the service handles all scheduling automatically.',
   'Получите скидку до 20%': 'Get up to 20% off',
+  'Чем больше соседей в одном выезде, тем ниже цена для каждого. Оплата — строго за свой заказ после выполнения.': 'The more neighbors join the same visit, the lower the price for everyone. You pay strictly for your own order after completion.',
+
+  // Ближайшие выезды
   'Ближайшие выезды в ЖК «Домашний»': 'Upcoming visits in Domashniy RC',
+  'Присоединитесь к уже запланированному визиту мастера, чтобы сразу зафиксировать скидку': 'Join an already scheduled pro visit to lock in your discount right away',
+  'ЖК «Домашний», Корпус 1': 'Domashniy RC, Building 1',
+  'ЖК «Домашний», Корпус 2': 'Domashniy RC, Building 2',
+  'ЖК «Домашний», Корпус 3': 'Domashniy RC, Building 3',
+  'Скидка -10%': '10% off',
+  'Скидка -15%': '15% off',
+  'Скидка -20%': '20% off',
+  'Суббота, 19 декабря': 'Saturday, Dec 19',
+  'Воскресенье, 20 декабря': 'Sunday, Dec 20',
+  'Набор соседей': 'Neighbors joined',
+  '1 из 4': '1 of 4',
+  '2 из 4': '2 of 4',
+  '3 из 4': '3 of 4',
+  'Присоединиться к выезду': 'Join this visit',
+
+  // Мастера и отзывы (сами тексты отзывов оставляем в оригинале)
   'Проверенные мастера и отзывы соседей': 'Verified pros & neighbor reviews',
+  'Все исполнители проходят проверку документов и работают по фиксированному прайсу.': 'All pros pass ID verification and work at fixed, transparent rates.',
+  '✓ Проверен': '✓ Verified',
+  'Мойка и регулировка окон': 'Window cleaning & adjustment',
+  'Муж на час, электрика': 'Handyman & electrical',
+  'Химчистка мебели и матрасов': 'Furniture & mattress cleaning',
+  'Обслуживание кондиционеров': 'AC maintenance',
+  'Поверка счётчиков воды': 'Water meter verification',
+
+  // FAQ
   'Частые вопросы': 'FAQ',
   'Что произойдёт, если соседи не наберутся?': 'What if no neighbors join?',
+  'Ваш выезд всё равно состоится в выбранное время — просто по обычной базовой цене. Вы заранее видите её при оформлении заказа, а скидка становится приятным бонусом при подключении соседей.': 'Your visit will still take place at your chosen time — simply at the standard base price. You see it upfront when booking, and the discount is a nice bonus when neighbors join.',
   'Когда фиксируется итоговая скидка и нужно ли платить заранее?': 'When is the final discount locked in, and is prepayment required?',
+  'Предоплата не требуется. Набор соседей закрывается за 12 часов до выезда: в этот момент фиксируется максимальная скидка, и вы получаете уведомление с итоговой суммой. Оплата — только после выполнения работы.': 'No prepayment is required. Group booking closes 12 hours before the visit: the maximum discount is locked in and you get notified of the final price. You pay only after the job is done.',
   'Нужно ли передавать деньги соседям или общаться с ними?': 'Do I need to collect money or coordinate with neighbors?',
+  'Нет. Каждый житель оформляет и оплачивает только свой заказ. Контакты и номера квартир не передаются другим участникам выезда.': 'No. Every resident books and pays strictly for their own order. Contact details and apartment numbers are never shared with other participants.',
   'Можно ли бесплатно отменить или перенести заказ?': 'Can I cancel or reschedule for free?',
+  'Да, отменить или перенести визит можно бесплатно не позднее чем за 12 часов до начала выезда в личном кабинете.': 'Yes, you can cancel or reschedule for free up to 12 hours before the visit in your account.',
+
+  // Страница заказа
   'Оформление совместного выезда': 'Book a shared visit',
+  'Укажите корпус, отметьте нужные услуги и выберите удобное время.': 'Select your building, check the services you need, and pick a convenient time.',
   '1. Куда приехать мастеру?': '1. Where should the pro come?',
   'Корпус ЖК «Домашний»': 'Building (Domashniy RC)',
+  'Корпус 1 (ул. Донецкая, д. 30, к. 1)': 'Building 1 (30 Donetskaya St, bldg 1)',
+  'Корпус 2 (ул. Донецкая, д. 30, к. 2)': 'Building 2 (30 Donetskaya St, bldg 2)',
+  'Корпус 3 (ул. Донецкая, д. 30, к. 3)': 'Building 3 (30 Donetskaya St, bldg 3)',
+  'Корпус 4 (ул. Донецкая, д. 30, к. 4)': 'Building 4 (30 Donetskaya St, bldg 4)',
   'Квартира': 'Apartment',
   'Подъезд': 'Entrance',
   '2. Выберите услуги': '2. Select services',
+  'Муж на час (мелкий ремонт)': 'Handyman (minor repairs)',
+  'Розетки, полки, краны, замки • ~40 мин': 'Sockets, shelves, faucets, locks • ~40 min',
+  'Мойка окон (стандартная квартира)': 'Window cleaning (standard apt)',
+  'С двух сторон, рамы и подоконники • ~45 мин': 'Both sides, frames & sills • ~45 min',
+  'Чистка и обслуживание кондиционера': 'AC cleaning & maintenance',
+  'Антибактериальная обработка, проверка фреона • ~35 мин': 'Antibacterial treatment, freon check • ~35 min',
+  'Химчистка дивана (3 места)': 'Sofa dry cleaning (3-seater)',
+  'Выведение пятен и запахов проф. экстрактором • ~50 мин': 'Stain & odor removal with pro extractor • ~50 min',
+  'Поверка счётчиков воды (2 шт.)': 'Water meter verification (2 pcs)',
+  'Без снятия, с внесением в реестр Аршин • ~20 мин': 'No removal needed, official registry entry • ~20 min',
   '3. Удобное время визита': '3. Preferred time slot',
+  'Слоты, занятые соседями, уже отмечены — мастер не опоздает из-за накладок.': 'Slots already booked by neighbors are marked — so the pro arrives right on time.',
   '4. Ваши данные': '4. Your details',
   'Имя и фамилия': 'Full name',
   'Телефон для связи': 'Phone number',
+
+  // Сайдбар расчёта
   'Расчёт стоимости': 'Price summary',
   'Участников в выезде:': 'Participants:',
+  'Услуги пока не выбраны': 'No services selected yet',
   'Обычная цена:': 'Base price:',
   'Итого к оплате:': 'Total to pay:',
+  'Отдельная оплата только за свой заказ. Если присоединятся ещё соседи, цена пересчитается автоматически.': 'Separate payment for your order only. If more neighbors join, your price updates automatically.',
   'Подтвердить запись': 'Confirm booking',
+
+  // Профиль
   'Личный кабинет жителя': 'Resident Account',
+  'Зарегистрируйтесь, чтобы получать уведомления о выездах мастеров в ваш корпус ЖК «Домашний» и отслеживать рост скидки.': 'Sign up to get notified about pro visits in your Domashniy RC building and track your growing discount.',
+  'Телефон': 'Phone',
+  'Электронная почта': 'Email',
+  'Адрес проживания (ЖК, корпус, квартира)': 'Home address (RC, building, apartment)',
   'Зарегистрироваться': 'Sign up',
   'Войти как житель': 'Quick resident sign-in',
+  'Профиль жителя': 'Resident Profile',
   'Выйти': 'Log out',
   'Мои совместные выезды': 'My shared visits',
+  'Пригласить соседей в чат': 'Invite neighbors to chat',
+
+  // Кабинет мастера
   'Кабинет исполнителя': 'Pro Dashboard',
   'Пакетный выезд: ЖК «Домашний», Корпус 1': 'Batch visit: Domashniy RC, Building 1',
+  'Суббота, 19 декабря • Все заказы в одном доме — 0 минут на дорогу между клиентами и 0 ₽ на рекламу.': 'Saturday, Dec 19 • All orders in one building — 0 min travel between clients and 0 ₽ ad spend.',
   'Заказов в пакете': 'Orders in batch',
+  '4 квартиры': '4 apartments',
   'Занятость': 'Duration',
+  '~3,5 часа': '~3.5 hours',
   'Выручка мастера': 'Pro earnings',
   'Маршрутный лист по корпусу': 'Building route sheet',
-  'Исполнителям': 'For Pros',
-  'Присоединиться к выезду': 'Join this visit',
-  'Набор соседей': 'Neighbors joined',
-  'Услуги пока не выбраны': 'No services selected yet',
-  '✓ Проверен': '✓ Verified',
-  'Муж на час (мелкий ремонт)': 'Handyman (minor repairs)',
-  'Мойка окон (стандартная квартира)': 'Window cleaning (standard apt)',
-  'Чистка и обслуживание кондиционера': 'AC cleaning & maintenance',
-  'Химчистка дивана (3 места)': 'Sofa dry cleaning (3-seater)',
-  'Поверка счётчиков воды (2 шт.)': 'Water meter verification (2 pcs)'
+  'Корпус 1, подъезд 1, кв. 42 • Скидка клиента -20%': 'Building 1, ent. 1, apt. 42 • Client discount -20%',
+  'Корпус 1, подъезд 1, кв. 68 (этажом выше) • Скидка клиента -20%': 'Building 1, ent. 1, apt. 68 (1 floor up) • Client discount -20%',
+  'Корпус 1, подъезд 2, кв. 112 • Скидка клиента -20%': 'Building 1, ent. 2, apt. 112 • Client discount -20%',
+  'Корпус 1, подъезд 2, кв. 145 • Скидка клиента -20%': 'Building 1, ent. 2, apt. 145 • Client discount -20%'
 };
 
 const TEXT_MAP_RU = Object.fromEntries(
   Object.entries(TEXT_MAP_EN).map(([ru, en]) => [en, ru])
+);
+
+const PLACEHOLDER_MAP_EN = {
+  'Иван Петров': 'John Doe',
+  'Например: Алексей Смирнов': 'e.g. Alex Smirnov'
+};
+
+const PLACEHOLDER_MAP_RU = Object.fromEntries(
+  Object.entries(PLACEHOLDER_MAP_EN).map(([ru, en]) => [en, ru])
 );
 
 function initLanguage() {
@@ -904,14 +982,21 @@ function updateLangButton() {
 function applyLanguage(lang) {
   updateLangButton();
   const dict = lang === 'en' ? TEXT_MAP_EN : TEXT_MAP_RU;
+  const phDict = lang === 'en' ? PLACEHOLDER_MAP_EN : PLACEHOLDER_MAP_RU;
 
-  // Переводим текстовые узлы на странице по словарю
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let node;
   while ((node = walker.nextNode())) {
-    const trimmed = node.nodeValue.trim();
-    if (trimmed && dict[trimmed]) {
-      node.nodeValue = node.nodeValue.replace(trimmed, dict[trimmed]);
+    const normalized = node.nodeValue.replace(/\s+/g, ' ').trim();
+    if (normalized && dict[normalized]) {
+      node.nodeValue = dict[normalized];
     }
   }
+
+  document.querySelectorAll('input[placeholder]').forEach(input => {
+    const ph = input.getAttribute('placeholder');
+    if (phDict[ph]) {
+      input.setAttribute('placeholder', phDict[ph]);
+    }
+  });
 }
