@@ -1,4 +1,4 @@
-// База услуг (пересмотренные цены + высокая пропускная способность)
+// База услуг (высокая пропускная способность + пересмотренные цены)
 const SERVICES = [
     {
       id: 'handyman',
@@ -83,7 +83,6 @@ const SERVICES = [
     }
   ];
   
-  // Инициализация при загрузке
   document.addEventListener('DOMContentLoaded', () => {
     renderHomeVisits();
     renderServicesList();
@@ -100,7 +99,6 @@ const SERVICES = [
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   
-  // Расчет процента скидки по общему числу участников
   function getDiscountPercent(totalParticipants) {
     if (totalParticipants >= 4) return 20;
     if (totalParticipants === 3) return 15;
@@ -108,17 +106,18 @@ const SERVICES = [
     return 0;
   }
   
-  // Рендер ближайших выездов на главной
+  // Рендер карточек ближайших выездов на главной
   function renderHomeVisits() {
     const grid = document.getElementById('visits-grid');
     grid.innerHTML = '';
   
     Object.entries(BUILDING_DATA).forEach(([key, data]) => {
-      if (data.existingNeighbors === 0) return; // На главной показываем только активные выезды
+      if (data.existingNeighbors === 0) return;
   
       const service = SERVICES.find(s => s.id === data.popularServiceId);
       const nextDiscount = getDiscountPercent(data.existingNeighbors + 1);
-      const freeSlotsCount = ALL_SLOTS.length - data.busySlots.length;
+      const discountedPrice = Math.round(service.price * (1 - nextDiscount / 100));
+      const progressPct = Math.min((data.existingNeighbors / 4) * 100, 100);
   
       const card = document.createElement('div');
       card.className = 'visit-card';
@@ -130,7 +129,21 @@ const SERVICES = [
           </div>
           <h3 style="margin-top: 10px;">${service.name}</h3>
           <div class="visit-meta">📅 ${data.date}</div>
-          <div class="visit-meta">👥 Уже записано соседей: <strong>${data.existingNeighbors}</strong> • Свободно слотов: ${freeSlotsCount}</div>
+  
+          <div style="margin-top: 12px;">
+            <div class="tracker-header" style="font-size: 13px;">
+              <span>Набор соседей</span>
+              <strong>${data.existingNeighbors} из 4</strong>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+  
+          <div class="visit-prices">
+            <span class="old-price">${service.price.toLocaleString('ru-RU')} ₽</span>
+            <span class="new-price">${discountedPrice.toLocaleString('ru-RU')} ₽</span>
+          </div>
         </div>
         <button class="btn btn-outline btn-full" onclick="joinVisit('${key}', '${service.id}')">
           Присоединиться к выезду
@@ -140,7 +153,6 @@ const SERVICES = [
     });
   }
   
-  // Быстрый переход с главной к конкретному выезду
   function joinVisit(buildingKey, serviceId) {
     document.getElementById('building-select').value = buildingKey;
     selectedServices.clear();
@@ -152,7 +164,6 @@ const SERVICES = [
     switchTab('order');
   }
   
-  // Рендер чекбоксов услуг
   function renderServicesList() {
     const container = document.getElementById('services-list');
     container.innerHTML = '';
@@ -181,11 +192,11 @@ const SERVICES = [
     } else {
       selectedServices.add(serviceId);
     }
+    document.getElementById('err-services').textContent = '';
     renderServicesList();
     updateOrderCalculation();
   }
   
-  // Рендер временных слотов для выбранного корпуса
   function renderSlots(busySlots) {
     const grid = document.getElementById('slots-grid');
     grid.innerHTML = '';
@@ -203,6 +214,7 @@ const SERVICES = [
       if (!isBusy) {
         btn.onclick = () => {
           selectedSlot = slot;
+          document.getElementById('err-slot').textContent = '';
           renderSlots(busySlots);
         };
       }
@@ -210,14 +222,12 @@ const SERVICES = [
     });
   }
   
-  // Обновление расчёта цены и статуса соседей
   function updateOrderCalculation() {
     const buildingKey = document.getElementById('building-select').value;
     const building = BUILDING_DATA[buildingKey];
     const totalParticipants = building.existingNeighbors + 1;
     const discountPct = getDiscountPercent(totalParticipants);
   
-    // Баннер статуса корпуса
     const banner = document.getElementById('neighbor-status-banner');
     if (building.existingNeighbors > 0) {
       banner.innerHTML = `🔥 В <strong>${building.title}</strong> уже запланирован выезд (${building.date}). Вы станете <strong>${totalParticipants}-м участником</strong> и сразу получите скидку <strong>-${discountPct}%</strong>!`;
@@ -227,7 +237,6 @@ const SERVICES = [
   
     renderSlots(building.busySlots);
   
-    // Подсчёт суммы
     let basePrice = 0;
     selectedServices.forEach(id => {
       const s = SERVICES.find(item => item.id === id);
@@ -237,7 +246,6 @@ const SERVICES = [
     const discountRub = Math.round(basePrice * (discountPct / 100));
     const finalPrice = basePrice - discountRub;
   
-    // Обновление UI
     document.getElementById('summary-neighbors').textContent = `${totalParticipants} (вы + ${building.existingNeighbors} сос.)`;
     document.getElementById('discount-progress').style.width = `${Math.min(totalParticipants * 25, 100)}%`;
     document.getElementById('summary-count').textContent = selectedServices.size;
@@ -247,80 +255,112 @@ const SERVICES = [
     document.getElementById('summary-final-price').textContent = `${finalPrice.toLocaleString('ru-RU')} ₽`;
   }
   
-  // Отправка заказа
+  // Сброс ошибки конкретного поля
+  function clearFieldError(inputId) {
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(`err-${inputId}`);
+    if (input) input.classList.remove('input-error');
+    if (err) err.textContent = '';
+  }
+  
+  function setFieldError(inputId, message) {
+    const input = document.getElementById(inputId);
+    const err = document.getElementById(`err-${inputId}`);
+    if (input) input.classList.add('input-error');
+    if (err) err.textContent = message;
+  }
+  
+  // Отправка заказа с валидацией и состоянием загрузки
   function submitOrder() {
-    const errorEl = document.getElementById('order-error');
+    let hasError = false;
+  
     const apt = document.getElementById('apt-input').value.trim();
     const name = document.getElementById('client-name').value.trim();
     const phone = document.getElementById('client-phone').value.trim();
   
     if (selectedServices.size === 0) {
-      errorEl.textContent = 'Выберите хотя бы одну услугу.';
-      return;
+      document.getElementById('err-services').textContent = 'Отметьте хотя бы одну услугу.';
+      hasError = true;
     }
     if (!selectedSlot) {
-      errorEl.textContent = 'Выберите свободное время визита.';
-      return;
+      document.getElementById('err-slot').textContent = 'Выберите свободный временной слот.';
+      hasError = true;
     }
-    if (!apt || !name || !phone) {
-      errorEl.textContent = 'Заполните квартиру, имя и телефон.';
-      return;
+    if (!apt) {
+      setFieldError('apt-input', 'Укажите подъезд и квартиру.');
+      hasError = true;
     }
-  
-    errorEl.textContent = '';
-  
-    const buildingKey = document.getElementById('building-select').value;
-    const building = BUILDING_DATA[buildingKey];
-    const totalParticipants = building.existingNeighbors + 1;
-    const discountPct = getDiscountPercent(totalParticipants);
-  
-    let basePrice = 0;
-    const serviceNames = [];
-    selectedServices.forEach(id => {
-      const s = SERVICES.find(item => item.id === id);
-      basePrice += s.price;
-      serviceNames.push(s.name);
-    });
-  
-    const finalPrice = Math.round(basePrice * (1 - discountPct / 100));
-  
-    // Добавляем заказ в список и блокируем слот
-    userOrders.unshift({
-      id: Date.now(),
-      building: building.title,
-      date: building.date,
-      slot: selectedSlot,
-      services: serviceNames,
-      neighbors: totalParticipants,
-      discountPct,
-      finalPrice
-    });
-  
-    building.existingNeighbors += 1;
-    building.busySlots.push(selectedSlot);
-  
-    // Автоматически создаем демо-сессию, если пользователь еще не вошел
-    if (!currentUser) {
-      currentUser = {
-        name,
-        phone,
-        email: 'client@zaodno-demo.ru',
-        address: `ЖК «Домашний», ${building.title}, ${apt}`
-      };
+    if (!name) {
+      setFieldError('client-name', 'Введите ваше имя.');
+      hasError = true;
+    }
+    if (!phone) {
+      setFieldError('client-phone', 'Введите номер телефона.');
+      hasError = true;
     }
   
-    selectedServices.clear();
-    selectedSlot = null;
-    renderHomeVisits();
-    renderServicesList();
-    updateOrderCalculation();
-    renderProfile();
+    if (hasError) return;
   
-    showToast('Заказ подтверждён! Он появился в вашем профиле.');
-    switchTab('profile');
+    const btn = document.getElementById('submit-order-btn');
+    btn.disabled = true;
+    btn.textContent = 'Оформляем запись...';
+  
+    // Имитация отправки запроса
+    setTimeout(() => {
+      const buildingKey = document.getElementById('building-select').value;
+      const building = BUILDING_DATA[buildingKey];
+      const totalParticipants = building.existingNeighbors + 1;
+      const discountPct = getDiscountPercent(totalParticipants);
+  
+      let basePrice = 0;
+      const serviceNames = [];
+      selectedServices.forEach(id => {
+        const s = SERVICES.find(item => item.id === id);
+        basePrice += s.price;
+        serviceNames.push(s.name);
+      });
+  
+      const finalPrice = Math.round(basePrice * (1 - discountPct / 100));
+  
+      userOrders.unshift({
+        id: Date.now(),
+        building: building.title,
+        date: building.date,
+        slot: selectedSlot,
+        services: serviceNames,
+        neighbors: totalParticipants,
+        discountPct,
+        finalPrice
+      });
+  
+      building.existingNeighbors += 1;
+      building.busySlots.push(selectedSlot);
+  
+      if (!currentUser) {
+        currentUser = {
+          name,
+          phone,
+          email: 'demo@zaodno.ru',
+          address: `ЖК «Домашний», ${building.title}, ${apt}`
+        };
+      }
+  
+      selectedServices.clear();
+      selectedSlot = null;
+      btn.disabled = false;
+      btn.textContent = 'Подтвердить запись';
+  
+      renderHomeVisits();
+      renderServicesList();
+      updateOrderCalculation();
+      renderProfile();
+  
+      showToast('Заказ подтверждён! Он появился в вашем профиле.');
+      switchTab('profile');
+    }, 700);
   }
   
-  // Профиль: регистрация и демо-вход
+  // Профиль
   function handleRegister(event) {
     event.preventDefault();
     currentUser = {
@@ -335,9 +375,9 @@ const SERVICES = [
   
   function loginDemoUser() {
     currentUser = {
-      name: 'Дмитрий Соколов',
-      phone: '+7 (916) 555-35-35',
-      email: 'dmitry.sokolov@mail.ru',
+      name: 'Алексей Смирнов',
+      phone: '+7 (900) 000-00-00',
+      email: 'demo@zaodno.ru',
       address: 'ЖК «Домашний», Корпус 1, кв. 84'
     };
     renderProfile();

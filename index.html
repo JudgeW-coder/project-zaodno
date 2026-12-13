@@ -11,8 +11,8 @@
   <!-- Шапка -->
   <header class="header">
     <div class="container header-inner">
-      <div class="logo" onclick="switchTab('home')">
-        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+      <div class="logo" onclick="switchTab('home')" role="button" tabindex="0" aria-label="На главную Заодно">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" aria-hidden="true">
           <rect width="100" height="100" rx="24" fill="#8CD3CD"/>
           <path d="M0 58 C 30 68, 65 32, 100 44 L 100 100 L 0 100 Z" fill="#2A9D94"/>
           <path d="M0 54 C 30 64, 65 28, 100 40" stroke="#FFFFFF" stroke-width="5" fill="none"/>
@@ -23,10 +23,11 @@
         </div>
       </div>
 
-      <nav class="nav">
+      <nav class="nav" aria-label="Основная навигация">
         <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Главная</button>
         <button class="nav-btn" data-tab="order" onclick="switchTab('order')">Заказать услуги</button>
         <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">Профиль</button>
+        <button class="nav-btn nav-btn-master" data-tab="master" onclick="switchTab('master')">Кабинет мастера</button>
       </nav>
     </div>
   </header>
@@ -37,7 +38,7 @@
     <section id="tab-home" class="tab-content active">
       <div class="hero">
         <div class="hero-text">
-          <div class="pill">Пилотный запуск в ЖК «Домашний»</div>
+          <div class="pill">Пилотный запуск в ЖК «Домашний» • 150+ жителей уже экономят</div>
           <h1>Бытовые услуги со скидкой до 20%, когда мастер едет к соседям</h1>
           <p class="hero-subtitle">
             Мы объединяем небольшие заявки жителей вашего корпуса в один выезд мастера. 
@@ -57,7 +58,7 @@
               <span class="muted">Обычный вызов</span>
               <div class="old-price">3 200 ₽</div>
             </div>
-            <div class="arrow">→</div>
+            <div class="arrow" aria-hidden="true">→</div>
             <div>
               <span class="accent-text">Вместе с 3 соседями (-20%)</span>
               <div class="new-price">2 560 ₽</div>
@@ -101,6 +102,76 @@
           <!-- Карточки подгружаются из script.js -->
         </div>
       </div>
+
+      <!-- Блок доверия: Проверенные мастера и отзывы -->
+      <div class="section-block">
+        <h2>Проверенные мастера и отзывы соседей</h2>
+        <p class="muted">Все исполнители проходят проверку документов и работают по фиксированному прайсу.</p>
+
+        <div class="trust-grid">
+          <div class="card master-card">
+            <div class="master-head">
+              <div class="avatar">АП</div>
+              <div>
+                <div class="master-name">Александр Петров <span class="verified-badge">✓ Проверен</span></div>
+                <div class="small-note">Мойка и регулировка окон • 86 заказов</div>
+              </div>
+              <div class="rating-pill">★ 4.9</div>
+            </div>
+            <p class="review-text">«Приехал точно в 11:30 после соседа с 9-го этажа. Окна чистые, скидка 15% сработала автоматически. Очень удобно!»</p>
+            <div class="review-author">— Марина, Корпус 1</div>
+          </div>
+
+          <div class="card master-card">
+            <div class="master-head">
+              <div class="avatar">ИК</div>
+              <div>
+                <div class="master-name">Игорь Ковалёв <span class="verified-badge">✓ Проверен</span></div>
+                <div class="small-note">Муж на час, электрика • 114 заказов</div>
+              </div>
+              <div class="rating-pill">★ 5.0</div>
+            </div>
+            <p class="review-text">«На Авито никто не хотел ехать ради двух розеток, а тут мастер за один день обошёл 4 квартиры в нашем подъезде. Заплатил 1 440 ₽.»</p>
+            <div class="review-author">— Денис, Корпус 3</div>
+          </div>
+
+          <div class="card master-card">
+            <div class="master-head">
+              <div class="avatar">СВ</div>
+              <div>
+                <div class="master-name">Сергей Волков <span class="verified-badge">✓ Проверен</span></div>
+                <div class="small-note">Химчистка и кондиционеры • 62 заказа</div>
+              </div>
+              <div class="rating-pill">★ 4.8</div>
+            </div>
+            <p class="review-text">«Не пришлось никого уговаривать в домовом чате — просто выбрала слот на 15:00 и оплатила только свой диван.»</p>
+            <div class="review-author">— Ольга, Корпус 2</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="section-block">
+        <h2>Частые вопросы</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Что произойдёт, если соседи не наберутся?</summary>
+            <p>Ваш выезд всё равно состоится в выбранное время — просто по обычной базовой цене. Вы заранее видите её при оформлении заказа, а скидка становится приятным бонусом при подключении соседей.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Когда фиксируется итоговая скидка и нужно ли платить заранее?</summary>
+            <p>Предоплата не требуется. Набор соседей закрывается за 12 часов до выезда: в этот момент фиксируется максимальная скидка, и вы получаете уведомление с итоговой суммой. Оплата — только после выполнения работы.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Нужно ли передавать деньги соседям или общаться с ними?</summary>
+            <p>Нет. Каждый житель оформляет и оплачивает только свой заказ. Контакты и номера квартир не передаются другим участникам выезда.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно ли бесплатно отменить или перенести заказ?</summary>
+            <p>Да, отменить или перенести визит можно бесплатно не позднее чем за 12 часов до начала выезда в личном кабинете.</p>
+          </details>
+        </div>
+      </div>
     </section>
 
     <!-- ВКЛАДКА 2: ЗАКАЗ УСЛУГ -->
@@ -125,7 +196,8 @@
               </div>
               <div class="form-group">
                 <label for="apt-input">Квартира / подъезд</label>
-                <input type="text" id="apt-input" placeholder="Например: под. 2, кв. 145">
+                <input type="text" id="apt-input" placeholder="Например: под. 2, кв. 145" oninput="clearFieldError('apt-input')">
+                <span class="field-error" id="err-apt-input"></span>
               </div>
             </div>
             <div id="neighbor-status-banner" class="status-banner"></div>
@@ -134,18 +206,16 @@
           <!-- Шаг 2: Перечень услуг -->
           <div class="card form-section">
             <h3>2. Выберите услуги</h3>
-            <div id="services-list" class="services-list">
-              <!-- Чекбоксы услуг генерируются из script.js -->
-            </div>
+            <div id="services-list" class="services-list"></div>
+            <span class="field-error" id="err-services"></span>
           </div>
 
           <!-- Шаг 3: Временной слот -->
           <div class="card form-section">
             <h3>3. Удобное время визита</h3>
             <p class="small-note">Слоты, занятые соседями, уже отмечены — мастер не опоздает из-за накладок.</p>
-            <div id="slots-grid" class="slots-grid">
-              <!-- Слоты генерируются из script.js -->
-            </div>
+            <div id="slots-grid" class="slots-grid"></div>
+            <span class="field-error" id="err-slot"></span>
           </div>
 
           <!-- Шаг 4: Контакты -->
@@ -154,11 +224,13 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="client-name">Имя и фамилия</label>
-                <input type="text" id="client-name" placeholder="Иван Петров">
+                <input type="text" id="client-name" placeholder="Иван Петров" oninput="clearFieldError('client-name')">
+                <span class="field-error" id="err-client-name"></span>
               </div>
               <div class="form-group">
                 <label for="client-phone">Телефон для связи</label>
-                <input type="tel" id="client-phone" placeholder="+7 (999) 123-45-67">
+                <input type="tel" id="client-phone" placeholder="+7 (999) 123-45-67" oninput="clearFieldError('client-phone')">
+                <span class="field-error" id="err-client-phone"></span>
               </div>
             </div>
           </div>
@@ -208,16 +280,14 @@
               Отдельная оплата только за свой заказ. Если присоединятся ещё соседи, цена пересчитается автоматически.
             </p>
 
-            <button class="btn btn-primary btn-full" onclick="submitOrder()">Подтвердить запись</button>
-            <div id="order-error" class="error-msg"></div>
+            <button id="submit-order-btn" class="btn btn-primary btn-full" onclick="submitOrder()">Подтвердить запись</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3: ПРОФИЛЬ -->
+    <!-- ВКЛАДКА 3: ПРОФИЛЬ ЖИТЕЛЯ -->
     <section id="tab-profile" class="tab-content">
-      <!-- Состояние 1: Заглушка регистрации -->
       <div id="profile-guest" class="card auth-card">
         <h2>Личный кабинет жителя</h2>
         <p class="muted">
@@ -226,37 +296,37 @@
 
         <form id="register-form" onsubmit="handleRegister(event)">
           <div class="form-group">
-            <label>Имя и фамилия</label>
+            <label for="reg-name">Имя и фамилия</label>
             <input type="text" id="reg-name" placeholder="Например: Алексей Смирнов" required>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Телефон</label>
+              <label for="reg-phone">Телефон</label>
               <input type="tel" id="reg-phone" placeholder="+7 (999) 000-00-00" required>
             </div>
             <div class="form-group">
-              <label>Электронная почта</label>
+              <label for="reg-email">Электронная почта</label>
               <input type="email" id="reg-email" placeholder="example@mail.ru" required>
             </div>
           </div>
           <div class="form-group">
-            <label>Адрес проживания (ЖК, корпус, квартира)</label>
+            <label for="reg-address">Адрес проживания (ЖК, корпус, квартира)</label>
             <input type="text" id="reg-address" value="ЖК «Домашний», Корпус 1, кв. " required>
           </div>
 
           <div class="auth-actions">
             <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
-            <button type="button" class="btn btn-outline" onclick="loginDemoUser()">Войти в демо-профиль (для защиты)</button>
+            <button type="button" class="btn btn-outline" onclick="loginDemoUser()">Войти в демо-профиль</button>
           </div>
         </form>
       </div>
 
-      <!-- Состояние 2: Авторизованный кабинет -->
       <div id="profile-user" class="profile-dashboard hidden">
         <div class="card profile-header-card">
           <div>
-            <h2 id="user-display-name">Дмитрий Соколов</h2>
-            <p class="muted" id="user-display-meta">+7 (916) 555-35-35 • dmitry@example.ru</p>
+            <div class="pill" style="margin-bottom: 8px;">Демо-профиль жителя</div>
+            <h2 id="user-display-name">Алексей Смирнов</h2>
+            <p class="muted" id="user-display-meta">+7 (900) 000-00-00 • demo@zaodno.ru</p>
             <p class="address-tag" id="user-display-address">📍 ЖК «Домашний», Корпус 1, кв. 84</p>
           </div>
           <button class="btn btn-outline" onclick="logoutUser()">Выйти</button>
@@ -264,8 +334,72 @@
 
         <div class="section-block">
           <h3>Мои совместные выезды</h3>
-          <div id="user-orders-list" class="orders-list">
-            <!-- Заказы подгружаются из script.js -->
+          <div id="user-orders-list" class="orders-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: КАБИНЕТ МАСТЕРА -->
+    <section id="tab-master" class="tab-content">
+      <div class="card master-banner">
+        <div>
+          <div class="pill" style="margin-bottom: 8px;">Режим исполнителя (демо для защиты)</div>
+          <h2>Пакетный выезд: ЖК «Домашний», Корпус 1</h2>
+          <p class="muted">Суббота, 19 декабря • Все заказы в одном доме — 0 минут на дорогу между клиентами и 0 ₽ на рекламу.</p>
+        </div>
+        <div class="master-stats">
+          <div class="stat-box">
+            <span class="small-note">Заказов в пакете</span>
+            <strong>4 квартиры</strong>
+          </div>
+          <div class="stat-box">
+            <span class="small-note">Занятость</span>
+            <strong>~3,5 часа</strong>
+          </div>
+          <div class="stat-box">
+            <span class="small-note">Выручка мастера</span>
+            <strong class="accent-text">9 120 ₽</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Маршрутный лист по корпусу</h3>
+        <div class="orders-list">
+          <div class="order-history-card">
+            <div>
+              <span class="visit-badge">10:00 — 10:45</span>
+              <h4 style="margin-top: 8px;">Мойка окон (стандартная квартира)</h4>
+              <div class="visit-meta">Корпус 1, подъезд 1, кв. 42 • Скидка клиента -20%</div>
+            </div>
+            <div class="master-price">2 560 ₽</div>
+          </div>
+
+          <div class="order-history-card">
+            <div>
+              <span class="visit-badge">11:30 — 12:15</span>
+              <h4 style="margin-top: 8px;">Мойка окон (стандартная квартира)</h4>
+              <div class="visit-meta">Корпус 1, подъезд 1, кв. 68 (этажом выше) • Скидка клиента -20%</div>
+            </div>
+            <div class="master-price">2 560 ₽</div>
+          </div>
+
+          <div class="order-history-card">
+            <div>
+              <span class="visit-badge">13:00 — 13:45</span>
+              <h4 style="margin-top: 8px;">Мойка окон + регулировка</h4>
+              <div class="visit-meta">Корпус 1, подъезд 2, кв. 112 • Скидка клиента -20%</div>
+            </div>
+            <div class="master-price">2 560 ₽</div>
+          </div>
+
+          <div class="order-history-card">
+            <div>
+              <span class="visit-badge">15:00 — 15:40</span>
+              <h4 style="margin-top: 8px;">Муж на час (мелкий ремонт)</h4>
+              <div class="visit-meta">Корпус 1, подъезд 2, кв. 145 • Скидка клиента -20%</div>
+            </div>
+            <div class="master-price">1 440 ₽</div>
           </div>
         </div>
       </div>
@@ -273,8 +407,22 @@
 
   </main>
 
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Заодно</strong> — сервис совместных выездов для жителей ЖК «Домашний» (учебный прототип).
+      </div>
+      <div class="footer-links">
+        <a href="#" onclick="showToast('Демо-документ: Политика конфиденциальности'); return false;">Политика конфиденциальности</a>
+        <a href="#" onclick="showToast('Демо-документ: Пользовательское соглашение'); return false;">Оферта</a>
+        <a href="#" onclick="showToast('Поддержка: support@zaodno-demo.ru'); return false;">Поддержка</a>
+      </div>
+    </div>
+  </footer>
+
   <!-- Всплывающее уведомление -->
-  <div id="toast" class="toast hidden"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>

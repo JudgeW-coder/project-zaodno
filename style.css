@@ -5,8 +5,9 @@
     --bg: #F6F9F9;
     --surface: #FFFFFF;
     --text: #1B2A29;
-    --muted: #5F7371;
+    --muted: #526664;
     --border: #DCE6E5;
+    --danger: #D64545;
     --radius: 14px;
     --shadow: 0 6px 20px rgba(27, 42, 41, 0.06);
   }
@@ -22,6 +23,13 @@
     background: var(--bg);
     color: var(--text);
     line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  main {
+    flex: 1;
     padding-bottom: 60px;
   }
   
@@ -29,10 +37,17 @@
     max-width: 1120px;
     margin: 0 auto;
     padding: 0 20px;
+    width: 100%;
   }
   
   .hidden {
     display: none !important;
+  }
+  
+  /* Доступность: видимый фокус */
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 2.5px solid var(--primary-dark);
+    outline-offset: 2px;
   }
   
   /* Шапка */
@@ -74,14 +89,15 @@
   .nav {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
   }
   
   .nav-btn {
     background: transparent;
     border: none;
-    padding: 10px 16px;
+    padding: 10px 15px;
     border-radius: 10px;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--muted);
     cursor: pointer;
@@ -96,6 +112,10 @@
   .nav-btn.active {
     background: var(--primary);
     color: #fff;
+  }
+  
+  .nav-btn-master {
+    border: 1px dashed var(--border);
   }
   
   /* Вкладки */
@@ -134,8 +154,13 @@
     color: #fff;
   }
   
-  .btn-primary:hover {
+  .btn-primary:hover:not(:disabled) {
     background: var(--primary-dark);
+  }
+  
+  .btn-primary:disabled {
+    opacity: 0.65;
+    cursor: wait;
   }
   
   .btn-outline {
@@ -219,14 +244,14 @@
   }
   
   .old-price {
-    font-size: 20px;
+    font-size: 18px;
     text-decoration: line-through;
     color: var(--muted);
     font-weight: 600;
   }
   
   .new-price {
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 800;
     color: var(--primary-dark);
   }
@@ -252,18 +277,19 @@
   
   /* Секции главной */
   .section-block {
-    margin-top: 44px;
+    margin-top: 48px;
   }
   
   .section-block h2 {
     font-size: 26px;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   
-  .steps-grid {
+  .steps-grid, .visits-grid, .trust-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
+    margin-top: 16px;
   }
   
   .step-card {
@@ -297,13 +323,6 @@
   }
   
   /* Карточки активных выездов */
-  .visits-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 16px;
-  }
-  
   .visit-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -313,6 +332,7 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 14px;
+    box-shadow: var(--shadow);
   }
   
   .visit-top {
@@ -328,12 +348,105 @@
     padding: 4px 10px;
     border-radius: 8px;
     font-weight: 700;
+    font-size: 13px;
   }
   
   .visit-meta {
     font-size: 14px;
     color: var(--muted);
     margin-top: 6px;
+  }
+  
+  .visit-prices {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  
+  /* Блок доверия (мастера и отзывы) */
+  .master-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+  }
+  
+  .master-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  
+  .master-name {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  
+  .verified-badge {
+    font-size: 11px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+  
+  .rating-pill {
+    margin-left: auto;
+    font-weight: 700;
+    font-size: 14px;
+    color: #D97706;
+  }
+  
+  .review-text {
+    font-size: 14px;
+    color: var(--text);
+  }
+  
+  .review-author {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  
+  /* FAQ */
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .faq-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+  }
+  
+  .faq-item summary {
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .faq-item p {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
   }
   
   /* Страница заказа */
@@ -382,6 +495,17 @@
   
   input:focus, select:focus {
     border-color: var(--primary);
+  }
+  
+  input.input-error {
+    border-color: var(--danger);
+    background: #FFF6F6;
+  }
+  
+  .field-error {
+    color: var(--danger);
+    font-size: 12px;
+    min-height: 16px;
   }
   
   .status-banner {
@@ -546,14 +670,7 @@
     font-weight: 800;
   }
   
-  .error-msg {
-    color: #D64545;
-    font-size: 13px;
-    margin-top: 8px;
-    text-align: center;
-  }
-  
-  /* Профиль */
+  /* Профиль и кабинет мастера */
   .auth-card {
     max-width: 560px;
     margin: 0 auto;
@@ -574,11 +691,37 @@
     margin-top: 16px;
   }
   
-  .profile-header-card {
+  .profile-header-card, .master-banner {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .master-stats {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  
+  .stat-box {
+    background: var(--bg);
+    padding: 12px 18px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    min-width: 125px;
+  }
+  
+  .stat-box strong {
+    font-size: 19px;
+  }
+  
+  .master-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary-dark);
   }
   
   .address-tag {
@@ -606,6 +749,38 @@
     flex-wrap: wrap;
   }
   
+  /* Футер */
+  .footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 22px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .footer-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  
+  .footer-links a:hover {
+    color: var(--primary-dark);
+  }
+  
   /* Уведомление */
   .toast {
     position: fixed;
@@ -622,7 +797,7 @@
   
   /* Адаптив */
   @media (max-width: 860px) {
-    .hero, .order-layout, .steps-grid, .visits-grid, .form-row {
+    .hero, .order-layout, .steps-grid, .visits-grid, .trust-grid, .form-row {
       grid-template-columns: 1fr;
     }
     .hero h1 { font-size: 28px; }
