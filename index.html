@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заодно — бытовые услуги вместе с соседями | ЖК «Домашний»</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo" onclick="switchTab('home')">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+          <rect width="100" height="100" rx="24" fill="#8CD3CD"/>
+          <path d="M0 58 C 30 68, 65 32, 100 44 L 100 100 L 0 100 Z" fill="#2A9D94"/>
+          <path d="M0 54 C 30 64, 65 28, 100 40" stroke="#FFFFFF" stroke-width="5" fill="none"/>
+        </svg>
+        <div>
+          <span class="logo-title">Заодно</span>
+          <span class="logo-badge">ЖК «Домашний»</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Главная</button>
+        <button class="nav-btn" data-tab="order" onclick="switchTab('order')">Заказать услуги</button>
+        <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">Профиль</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
+    <section id="tab-home" class="tab-content active">
+      <div class="hero">
+        <div class="hero-text">
+          <div class="pill">Пилотный запуск в ЖК «Домашний»</div>
+          <h1>Бытовые услуги со скидкой до 20%, когда мастер едет к соседям</h1>
+          <p class="hero-subtitle">
+            Мы объединяем небольшие заявки жителей вашего корпуса в один выезд мастера. 
+            Исполнитель не тратит время на дорогу и рекламу — а вы экономите без самостоятельного сбора соседей и лишних переписок.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="switchTab('order')">Выбрать услуги и рассчитать цену</button>
+            <a href="#active-visits" class="btn btn-outline">Смотреть выезды в ЖК</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="example-label">Пример выгоды в вашем корпусе</div>
+          <h3>Мойка окон + регулировка</h3>
+          <div class="price-compare">
+            <div>
+              <span class="muted">Обычный вызов</span>
+              <div class="old-price">3 200 ₽</div>
+            </div>
+            <div class="arrow">→</div>
+            <div>
+              <span class="accent-text">Вместе с 3 соседями (-20%)</span>
+              <div class="new-price">2 560 ₽</div>
+            </div>
+          </div>
+          <p class="small-note">Каждый заказывает удобное время и оплачивает только свой чек. Если соседи не наберутся — мастер всё равно приедет по обычной цене.</p>
+        </div>
+      </div>
+
+      <!-- Как это работает -->
+      <div class="section-block">
+        <h2>Как работает «Заодно»</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Выберите услугу и корпус</h3>
+            <p>Отметьте нужные задачи — от мелкого ремонта до химчистки. Система сразу покажет, едет ли мастер в ваш дом.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Присоединитесь к выезду</h3>
+            <p>Выберите свободный временной слот. Не нужно ни с кем договариваться в домовом чате — сервис всё распределит сам.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Получите скидку до 20%</h3>
+            <p>Чем больше соседей в одном выезде, тем ниже цена для каждого. Оплата — строго за свой заказ после выполнения.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ближайшие выезды в ЖК -->
+      <div class="section-block" id="active-visits">
+        <div class="section-head">
+          <div>
+            <h2>Ближайшие выезды в ЖК «Домашний»</h2>
+            <p class="muted">Присоединитесь к уже запланированному визиту мастера, чтобы сразу зафиксировать скидку</p>
+          </div>
+        </div>
+        <div id="visits-grid" class="visits-grid">
+          <!-- Карточки подгружаются из script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ЗАКАЗ УСЛУГ -->
+    <section id="tab-order" class="tab-content">
+      <div class="order-layout">
+        <div class="order-main">
+          <h2>Оформление совместного выезда</h2>
+          <p class="muted">Укажите корпус, отметьте нужные услуги и выберите удобное время.</p>
+
+          <!-- Шаг 1: Адрес -->
+          <div class="card form-section">
+            <h3>1. Куда приехать мастеру?</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="building-select">Корпус ЖК «Домашний»</label>
+                <select id="building-select" onchange="updateOrderCalculation()">
+                  <option value="korpus-1">Корпус 1 (ул. Донецкая, д. 30, к. 1)</option>
+                  <option value="korpus-2">Корпус 2 (ул. Донецкая, д. 30, к. 2)</option>
+                  <option value="korpus-3">Корпус 3 (ул. Донецкая, д. 30, к. 3)</option>
+                  <option value="korpus-4">Корпус 4 (ул. Донецкая, д. 30, к. 4)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="apt-input">Квартира / подъезд</label>
+                <input type="text" id="apt-input" placeholder="Например: под. 2, кв. 145">
+              </div>
+            </div>
+            <div id="neighbor-status-banner" class="status-banner"></div>
+          </div>
+
+          <!-- Шаг 2: Перечень услуг -->
+          <div class="card form-section">
+            <h3>2. Выберите услуги</h3>
+            <div id="services-list" class="services-list">
+              <!-- Чекбоксы услуг генерируются из script.js -->
+            </div>
+          </div>
+
+          <!-- Шаг 3: Временной слот -->
+          <div class="card form-section">
+            <h3>3. Удобное время визита</h3>
+            <p class="small-note">Слоты, занятые соседями, уже отмечены — мастер не опоздает из-за накладок.</p>
+            <div id="slots-grid" class="slots-grid">
+              <!-- Слоты генерируются из script.js -->
+            </div>
+          </div>
+
+          <!-- Шаг 4: Контакты -->
+          <div class="card form-section">
+            <h3>4. Ваши данные</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="client-name">Имя и фамилия</label>
+                <input type="text" id="client-name" placeholder="Иван Петров">
+              </div>
+              <div class="form-group">
+                <label for="client-phone">Телефон для связи</label>
+                <input type="tel" id="client-phone" placeholder="+7 (999) 123-45-67">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: Авторасчет цены -->
+        <aside class="order-sidebar">
+          <div class="card summary-card">
+            <h3>Расчёт стоимости</h3>
+
+            <div class="discount-tracker">
+              <div class="tracker-header">
+                <span>Участников в выезде:</span>
+                <strong id="summary-neighbors">1</strong>
+              </div>
+              <div class="progress-bar">
+                <div id="discount-progress" class="progress-fill" style="width: 25%"></div>
+              </div>
+              <div class="tracker-steps">
+                <span>1: 0%</span>
+                <span>2: -10%</span>
+                <span>3: -15%</span>
+                <span>4+: -20%</span>
+              </div>
+            </div>
+
+            <div class="summary-lines">
+              <div class="summary-line">
+                <span>Выбрано услуг:</span>
+                <span id="summary-count">0</span>
+              </div>
+              <div class="summary-line">
+                <span>Обычная цена:</span>
+                <span id="summary-base-price">0 ₽</span>
+              </div>
+              <div class="summary-line accent-text">
+                <span>Скидка за соседей (<span id="summary-discount-pct">0</span>%):</span>
+                <span id="summary-discount-rub">0 ₽</span>
+              </div>
+              <div class="summary-line total">
+                <span>Итого к оплате:</span>
+                <span id="summary-final-price">0 ₽</span>
+              </div>
+            </div>
+
+            <p class="small-note">
+              Отдельная оплата только за свой заказ. Если присоединятся ещё соседи, цена пересчитается автоматически.
+            </p>
+
+            <button class="btn btn-primary btn-full" onclick="submitOrder()">Подтвердить запись</button>
+            <div id="order-error" class="error-msg"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ПРОФИЛЬ -->
+    <section id="tab-profile" class="tab-content">
+      <!-- Состояние 1: Заглушка регистрации -->
+      <div id="profile-guest" class="card auth-card">
+        <h2>Личный кабинет жителя</h2>
+        <p class="muted">
+          Зарегистрируйтесь, чтобы получать уведомления о выездах мастеров в ваш корпус ЖК «Домашний» и отслеживать рост скидки.
+        </p>
+
+        <form id="register-form" onsubmit="handleRegister(event)">
+          <div class="form-group">
+            <label>Имя и фамилия</label>
+            <input type="text" id="reg-name" placeholder="Например: Алексей Смирнов" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Телефон</label>
+              <input type="tel" id="reg-phone" placeholder="+7 (999) 000-00-00" required>
+            </div>
+            <div class="form-group">
+              <label>Электронная почта</label>
+              <input type="email" id="reg-email" placeholder="example@mail.ru" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Адрес проживания (ЖК, корпус, квартира)</label>
+            <input type="text" id="reg-address" value="ЖК «Домашний», Корпус 1, кв. " required>
+          </div>
+
+          <div class="auth-actions">
+            <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+            <button type="button" class="btn btn-outline" onclick="loginDemoUser()">Войти в демо-профиль (для защиты)</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Состояние 2: Авторизованный кабинет -->
+      <div id="profile-user" class="profile-dashboard hidden">
+        <div class="card profile-header-card">
+          <div>
+            <h2 id="user-display-name">Дмитрий Соколов</h2>
+            <p class="muted" id="user-display-meta">+7 (916) 555-35-35 • dmitry@example.ru</p>
+            <p class="address-tag" id="user-display-address">📍 ЖК «Домашний», Корпус 1, кв. 84</p>
+          </div>
+          <button class="btn btn-outline" onclick="logoutUser()">Выйти</button>
+        </div>
+
+        <div class="section-block">
+          <h3>Мои совместные выезды</h3>
+          <div id="user-orders-list" class="orders-list">
+            <!-- Заказы подгружаются из script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Всплывающее уведомление -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
