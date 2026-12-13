@@ -146,7 +146,8 @@ const SERVICES = [
   
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
-  updateHeaderProfile();
+    updateHeaderProfile();
+    initLanguage();
     renderHomeVisits();
     initReviewsCarousel();
     startCarouselAutoplay();
@@ -806,3 +807,111 @@ function autofillOrderForm() {
       clearFieldError('entrance-input');
     }
   }
+
+  // Мультиязычность (RU / EN)
+let currentLang = 'ru';
+
+const TEXT_MAP_EN = {
+  'ЖК «Домашний»': 'Domashniy RC',
+  'Главная': 'Home',
+  'Заказать услуги': 'Book Services',
+  'Кабинет мастера': 'Master Dashboard',
+  'Личный кабинет': 'Sign In',
+  'ЖК «Домашний» • 150+ жителей уже экономят': 'Domashniy RC • 150+ neighbors already saving',
+  'Бытовые услуги со скидкой до 20%, когда мастер едет к соседям': 'Home services up to 20% off when a pro visits your neighbors',
+  'Выбрать услуги и рассчитать цену': 'Choose services & calculate',
+  'Смотреть выезды в ЖК': 'View upcoming visits',
+  'Пример выгоды в вашем корпусе': 'Savings example in your building',
+  'Мойка окон + регулировка': 'Window cleaning + adjustment',
+  'Обычный вызов': 'Standard call',
+  'С 3 соседями (-20%)': 'With 3 neighbors (-20%)',
+  'Как работает «Заодно»': 'How Zaodno works',
+  'Шаг 01': 'Step 01',
+  'Шаг 02': 'Step 02',
+  'Шаг 03': 'Step 03',
+  'Выберите услугу и корпус': 'Choose service & building',
+  'Присоединитесь к выезду': 'Join a scheduled visit',
+  'Получите скидку до 20%': 'Get up to 20% off',
+  'Ближайшие выезды в ЖК «Домашний»': 'Upcoming visits in Domashniy RC',
+  'Проверенные мастера и отзывы соседей': 'Verified pros & neighbor reviews',
+  'Частые вопросы': 'FAQ',
+  'Что произойдёт, если соседи не наберутся?': 'What if no neighbors join?',
+  'Когда фиксируется итоговая скидка и нужно ли платить заранее?': 'When is the final discount locked in, and is prepayment required?',
+  'Нужно ли передавать деньги соседям или общаться с ними?': 'Do I need to collect money or coordinate with neighbors?',
+  'Можно ли бесплатно отменить или перенести заказ?': 'Can I cancel or reschedule for free?',
+  'Оформление совместного выезда': 'Book a shared visit',
+  '1. Куда приехать мастеру?': '1. Where should the pro come?',
+  'Корпус ЖК «Домашний»': 'Building (Domashniy RC)',
+  'Квартира': 'Apartment',
+  'Подъезд': 'Entrance',
+  '2. Выберите услуги': '2. Select services',
+  '3. Удобное время визита': '3. Preferred time slot',
+  '4. Ваши данные': '4. Your details',
+  'Имя и фамилия': 'Full name',
+  'Телефон для связи': 'Phone number',
+  'Расчёт стоимости': 'Price summary',
+  'Участников в выезде:': 'Participants:',
+  'Обычная цена:': 'Base price:',
+  'Итого к оплате:': 'Total to pay:',
+  'Подтвердить запись': 'Confirm booking',
+  'Личный кабинет жителя': 'Resident Account',
+  'Зарегистрироваться': 'Sign up',
+  'Войти как житель': 'Quick resident sign-in',
+  'Выйти': 'Log out',
+  'Мои совместные выезды': 'My shared visits',
+  'Кабинет исполнителя': 'Pro Dashboard',
+  'Пакетный выезд: ЖК «Домашний», Корпус 1': 'Batch visit: Domashniy RC, Building 1',
+  'Заказов в пакете': 'Orders in batch',
+  'Занятость': 'Duration',
+  'Выручка мастера': 'Pro earnings',
+  'Маршрутный лист по корпусу': 'Building route sheet',
+  'Исполнителям': 'For Pros',
+  'Присоединиться к выезду': 'Join this visit',
+  'Набор соседей': 'Neighbors joined',
+  'Услуги пока не выбраны': 'No services selected yet',
+  '✓ Проверен': '✓ Verified',
+  'Муж на час (мелкий ремонт)': 'Handyman (minor repairs)',
+  'Мойка окон (стандартная квартира)': 'Window cleaning (standard apt)',
+  'Чистка и обслуживание кондиционера': 'AC cleaning & maintenance',
+  'Химчистка дивана (3 места)': 'Sofa dry cleaning (3-seater)',
+  'Поверка счётчиков воды (2 шт.)': 'Water meter verification (2 pcs)'
+};
+
+const TEXT_MAP_RU = Object.fromEntries(
+  Object.entries(TEXT_MAP_EN).map(([ru, en]) => [en, ru])
+);
+
+function initLanguage() {
+  currentLang = localStorage.getItem('zaodno-lang') || 'ru';
+  if (currentLang === 'en') {
+    applyLanguage('en');
+  } else {
+    updateLangButton();
+  }
+}
+
+function toggleLanguage() {
+  currentLang = currentLang === 'ru' ? 'en' : 'ru';
+  localStorage.setItem('zaodno-lang', currentLang);
+  applyLanguage(currentLang);
+}
+
+function updateLangButton() {
+  const label = document.getElementById('lang-label');
+  if (label) label.textContent = currentLang.toUpperCase();
+}
+
+function applyLanguage(lang) {
+  updateLangButton();
+  const dict = lang === 'en' ? TEXT_MAP_EN : TEXT_MAP_RU;
+
+  // Переводим текстовые узлы на странице по словарю
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const trimmed = node.nodeValue.trim();
+    if (trimmed && dict[trimmed]) {
+      node.nodeValue = node.nodeValue.replace(trimmed, dict[trimmed]);
+    }
+  }
+}
