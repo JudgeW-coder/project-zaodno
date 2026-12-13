@@ -495,3 +495,20 @@ const SERVICES = [
     toast.classList.remove('hidden');
     setTimeout(() => toast.classList.add('hidden'), 3200);
   }
+
+  // Плавное раскрытие FAQ
+function toggleFaq(button) {
+    const item = button.closest('.faq-item');
+    item.classList.toggle('open');
+  }
+  
+  // Показ плавающей кнопки «Наверх» при прокрутке
+  window.addEventListener('scroll', () => {
+    const btn = document.getElementById('scroll-top-btn');
+    if (!btn) return;
+    if (window.scrollY > 300) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  });

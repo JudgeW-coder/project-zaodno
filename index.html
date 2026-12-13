@@ -157,26 +157,57 @@
         </div>
       </div>
 
-      <!-- FAQ -->
-      <div class="section-block" id="faq-section">
+    <!-- FAQ -->
+    <div class="section-block" id="faq-section">
         <h2>Частые вопросы</h2>
         <div class="faq-list">
-          <details class="faq-item">
-            <summary>Что произойдёт, если соседи не наберутся?</summary>
-            <p>Ваш выезд всё равно состоится в выбранное время — просто по обычной базовой цене. Вы заранее видите её при оформлении заказа, а скидка становится приятным бонусом при подключении соседей.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Когда фиксируется итоговая скидка и нужно ли платить заранее?</summary>
-            <p>Предоплата не требуется. Набор соседей закрывается за 12 часов до выезда: в этот момент фиксируется максимальная скидка, и вы получаете уведомление с итоговой суммой. Оплата — только после выполнения работы.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Нужно ли передавать деньги соседям или общаться с ними?</summary>
-            <p>Нет. Каждый житель оформляет и оплачивает только свой заказ. Контакты и номера квартир не передаются другим участникам выезда.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Можно ли бесплатно отменить или перенести заказ?</summary>
-            <p>Да, отменить или перенести визит можно бесплатно не позднее чем за 12 часов до начала выезда в личном кабинете.</p>
-          </details>
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Что произойдёт, если соседи не наберутся?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Ваш выезд всё равно состоится в выбранное время — просто по обычной базовой цене. Вы заранее видите её при оформлении заказа, а скидка становится приятным бонусом при подключении соседей.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Когда фиксируется итоговая скидка и нужно ли платить заранее?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Предоплата не требуется. Набор соседей закрывается за 12 часов до выезда: в этот момент фиксируется максимальная скидка, и вы получаете уведомление с итоговой суммой. Оплата — только после выполнения работы.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Нужно ли передавать деньги соседям или общаться с ними?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Нет. Каждый житель оформляет и оплачивает только свой заказ. Контакты и номера квартир не передаются другим участникам выезда.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" onclick="toggleFaq(this)">
+              <span>Можно ли бесплатно отменить или перенести заказ?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <p>Да, отменить или перенести визит можно бесплатно не позднее чем за 12 часов до начала выезда в личном кабинете.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -448,14 +479,12 @@
         <a href="#" onclick="goToFaq(); return false;">Частые вопросы</a>
         <a href="#" onclick="switchTab('master'); return false;">Исполнителям</a>
       </nav>
-
-      <button class="btn-top" onclick="scrollToTop()" aria-label="Прокрутить наверх">
-        Наверх ↑
-      </button>
     </div>
   </footer>
 
   <!-- Всплывающее уведомление -->
+   <!-- Плавающая кнопка «Наверх» -->
+  <button id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="Наверх">↑</button>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
