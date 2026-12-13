@@ -28,11 +28,6 @@
     flex-direction: column;
   }
   
-  main {
-    flex: 1;
-    padding-bottom: 60px;
-  }
-  
   .container {
     max-width: 1120px;
     margin: 0 auto;
@@ -40,12 +35,17 @@
     width: 100%;
   }
   
+  .main-content {
+    flex: 1;
+    padding-bottom: 72px;
+  }
+  
   .hidden {
     display: none !important;
   }
   
   /* Доступность: видимый фокус */
-  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
     outline: 2.5px solid var(--primary-dark);
     outline-offset: 2px;
   }
@@ -181,7 +181,7 @@
   /* Главная: Hero */
   .hero {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 32px;
     align-items: center;
     margin-bottom: 48px;
@@ -237,10 +237,17 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
     background: var(--bg);
-    padding: 16px;
+    padding: 16px 18px;
     border-radius: 10px;
     margin: 16px 0;
+  }
+  
+  .price-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
   
   .old-price {
@@ -248,17 +255,20 @@
     text-decoration: line-through;
     color: var(--muted);
     font-weight: 600;
+    white-space: nowrap;
   }
   
   .new-price {
     font-size: 24px;
     font-weight: 800;
     color: var(--primary-dark);
+    white-space: nowrap;
   }
   
   .arrow {
     font-size: 22px;
     color: var(--muted);
+    flex-shrink: 0;
   }
   
   .small-note {
@@ -322,7 +332,7 @@
     font-size: 14px;
   }
   
-  /* Карточки активных выездов */
+  /* Карточки активных выездов — строгое выравнивание низа */
   .visit-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -330,15 +340,23 @@
     padding: 20px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
     box-shadow: var(--shadow);
+    height: 100%;
+  }
+  
+  .visit-body {
+    margin-bottom: 16px;
+  }
+  
+  .visit-footer {
+    margin-top: auto;
   }
   
   .visit-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 13px;
   }
   
@@ -349,6 +367,7 @@
     border-radius: 8px;
     font-weight: 700;
     font-size: 13px;
+    white-space: nowrap;
   }
   
   .visit-meta {
@@ -361,7 +380,7 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin-top: 12px;
+    margin: 12px 0 6px;
   }
   
   /* Блок доверия (мастера и отзывы) */
@@ -370,17 +389,25 @@
     flex-direction: column;
     gap: 14px;
     padding: 20px;
+    height: 100%;
   }
   
   .master-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 12px;
   }
   
+  .master-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  
   .avatar {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background: var(--primary);
     color: #fff;
@@ -393,23 +420,41 @@
   
   .master-name {
     font-weight: 700;
-    font-size: 15px;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  
+  .master-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
   }
   
   .verified-badge {
-    font-size: 11px;
-    background: var(--primary-light);
-    color: var(--primary-dark);
-    padding: 2px 6px;
-    border-radius: 6px;
-    margin-left: 4px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
   }
   
   .rating-pill {
-    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
     font-weight: 700;
-    font-size: 14px;
-    color: #D97706;
+    font-size: 12px;
+    background: #FEFCE8;
+    color: #B45309;
+    border: 1px solid #FDE68A;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
   }
   
   .review-text {
@@ -418,6 +463,8 @@
   }
   
   .review-author {
+    margin-top: auto;
+    padding-top: 4px;
     font-size: 13px;
     color: var(--muted);
     font-weight: 600;
@@ -472,11 +519,17 @@
     gap: 14px;
   }
   
+  .address-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
+  }
+  
   .form-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
   
   label {
@@ -484,16 +537,18 @@
     font-weight: 600;
   }
   
-  input, select {
+  input {
     padding: 11px 14px;
     border: 1.5px solid var(--border);
     border-radius: 10px;
     font-size: 15px;
     font-family: inherit;
     outline: none;
+    width: 100%;
+    background: var(--surface);
   }
   
-  input:focus, select:focus {
+  input:focus {
     border-color: var(--primary);
   }
   
@@ -508,8 +563,77 @@
     min-height: 16px;
   }
   
+  /* Кастомный выпадающий список */
+  .custom-select {
+    position: relative;
+    width: 100%;
+  }
+  
+  .custom-select-trigger {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.15s;
+  }
+  
+  .custom-select-trigger:hover, .custom-select.open .custom-select-trigger {
+    border-color: var(--primary);
+  }
+  
+  .select-arrow {
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  
+  .custom-select.open .select-arrow {
+    transform: rotate(180deg);
+  }
+  
+  .custom-select-options {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(27, 42, 41, 0.12);
+    z-index: 50;
+    overflow: hidden;
+    padding: 6px;
+  }
+  
+  .custom-option {
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  
+  .custom-option:hover {
+    background: var(--bg);
+  }
+  
+  .custom-option.active {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-weight: 600;
+  }
+  
   .status-banner {
-    margin-top: 10px;
+    margin-top: 8px;
     padding: 12px 16px;
     border-radius: 10px;
     font-size: 14px;
@@ -753,9 +877,8 @@
   .footer {
     background: var(--surface);
     border-top: 1px solid var(--border);
-    padding: 22px 0;
-    font-size: 14px;
-    color: var(--muted);
+    padding: 24px 0;
+    margin-top: auto;
   }
   
   .footer-inner {
@@ -763,22 +886,63 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 16px;
+  }
+  
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  
+  .footer-title {
+    font-weight: 800;
+    font-size: 17px;
+    display: block;
+    line-height: 1.1;
+  }
+  
+  .footer-sub {
+    font-size: 12px;
+    color: var(--primary-dark);
+    font-weight: 600;
   }
   
   .footer-links {
     display: flex;
-    gap: 18px;
+    gap: 22px;
     flex-wrap: wrap;
   }
   
   .footer-links a {
     color: var(--muted);
     text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.15s;
   }
   
   .footer-links a:hover {
     color: var(--primary-dark);
+  }
+  
+  .btn-top {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid #BDE5E1;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  
+  .btn-top:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
   }
   
   /* Уведомление */
@@ -797,7 +961,7 @@
   
   /* Адаптив */
   @media (max-width: 860px) {
-    .hero, .order-layout, .steps-grid, .visits-grid, .trust-grid, .form-row {
+    .hero, .order-layout, .steps-grid, .visits-grid, .trust-grid, .form-row, .address-grid {
       grid-template-columns: 1fr;
     }
     .hero h1 { font-size: 28px; }
