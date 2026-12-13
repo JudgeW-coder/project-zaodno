@@ -126,6 +126,7 @@ const SERVICES = [
   
   // Состояние приложения
   let selectedBuildingKey = 'korpus-1';
+  let skipBuildingAutofill = false;
   let selectedServices = new Set();
   let selectedSlot = null;
   let currentUser = null;
@@ -283,6 +284,7 @@ const SERVICES = [
   
     renderServicesList();
     updateOrderCalculation();
+    skipBuildingAutofill = true;
     switchTab('order');
   }
   
@@ -643,7 +645,10 @@ window.addEventListener('resize', () => updateCarouselPosition(false));
       name: 'Алексей Смирнов',
       phone: '+7 (900) 000-00-00',
       email: 'smirnov@mail.ru',
-      address: 'ЖК «Домашний», Корпус 1, под. 2, кв. 84'
+      address: 'ЖК «Домашний», Корпус 1, под. 2, кв. 84',
+      buildingKey: 'korpus-1',
+      entrance: '2',
+      apt: '84'
     };
     renderProfile();
     showToast('Вы вошли в личный кабинет');
@@ -759,11 +764,14 @@ function initTheme() {
     }
   }
   
-  // Автоподстановка имени и телефона в форму заказа, если пользователь вошёл
-  function autofillOrderForm() {
+// Автоподстановка имени, телефона и адреса в форму заказа
+function autofillOrderForm() {
     if (!currentUser) return;
+  
     const nameInput = document.getElementById('client-name');
     const phoneInput = document.getElementById('client-phone');
+    const aptInput = document.getElementById('apt-input');
+    const entranceInput = document.getElementById('entrance-input');
   
     if (nameInput && !nameInput.value.trim()) {
       nameInput.value = currentUser.name;
@@ -772,5 +780,29 @@ function initTheme() {
     if (phoneInput && !phoneInput.value.trim()) {
       phoneInput.value = currentUser.phone;
       clearFieldError('client-phone');
+    }
+  
+    // Определяем корпус, подъезд и квартиру (из полей или из строки адреса)
+    const addr = currentUser.address || '';
+    const corpMatch = addr.match(/корпус\s*([1-4])/i);
+    const aptMatch = addr.match(/кв\.?\s*(\d+)/i);
+    const entMatch = addr.match(/под\.?\s*(\d+)/i);
+  
+    const bKey = currentUser.buildingKey || (corpMatch ? `korpus-${corpMatch[1]}` : null);
+    const aptVal = currentUser.apt || (aptMatch ? aptMatch[1] : '');
+    const entVal = currentUser.entrance || (entMatch ? entMatch[1] : '');
+  
+    if (!skipBuildingAutofill && bKey && BUILDING_DATA[bKey]) {
+      selectBuilding(bKey, BUILDING_DATA[bKey].label);
+    }
+    skipBuildingAutofill = false;
+  
+    if (aptInput && !aptInput.value.trim() && aptVal) {
+      aptInput.value = aptVal;
+      clearFieldError('apt-input');
+    }
+    if (entranceInput && !entranceInput.value.trim() && entVal) {
+      entranceInput.value = entVal;
+      clearFieldError('entrance-input');
     }
   }
