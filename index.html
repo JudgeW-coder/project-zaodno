@@ -31,13 +31,6 @@
       </nav>
 
       <div class="header-actions">
-        <!-- Переключатель темы -->
-        <button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
-          <span class="theme-thumb">
-            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          </span>
-        </button>
         <!-- Переключатель языка -->
         <button type="button" id="lang-toggle" class="lang-toggle" onclick="toggleLanguage()" aria-label="Сменить язык">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -48,7 +41,15 @@
           <span id="lang-label">RU</span>
         </button>
 
-        <!-- Профиль (прикреплён справа) -->
+        <!-- Переключатель темы -->
+        <button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
+          <span class="theme-thumb">
+            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </span>
+        </button>
+
+        <!-- Профиль -->
         <button type="button" id="header-profile-btn" class="profile-chip nav-btn" data-tab="profile" onclick="switchTab('profile')">
           <span class="profile-chip-label">Личный кабинет</span>
           <span class="profile-chip-avatar" id="header-profile-avatar">↗</span>
@@ -143,17 +144,18 @@
         <div id="visits-grid" class="visits-grid"></div>
       </div>
 
-      <!-- Блок доверия: Карусель мастеров и отзывов -->
+      <!-- Карусель мастеров и отзывов -->
       <div class="section-block">
         <div class="carousel-header">
           <div>
             <h2>Проверенные мастера и отзывы соседей</h2>
             <p class="muted">Все исполнители проходят проверку документов и работают по фиксированному прайсу.</p>
           </div>
+        </div>
 
         <div class="carousel-viewport" id="reviews-viewport">
-            <div id="reviews-track" class="carousel-track"></div>
-          </div>
+          <div id="reviews-track" class="carousel-track"></div>
+        </div>
       </div>
 
       <!-- FAQ -->
@@ -215,78 +217,91 @@
     <section id="tab-order" class="tab-content">
       <div class="order-layout">
         <div class="order-main">
-          <h2>Оформление совместного выезда</h2>
-          <p class="muted">Укажите корпус, отметьте нужные услуги и выберите удобное время.</p>
+          <!-- ШАГ 1: Параметры заказа -->
+          <div id="order-step-form">
+            <h2>Оформление совместного выезда</h2>
+            <p class="muted">Укажите корпус, отметьте нужные услуги и выберите удобное время.</p>
 
-          <!-- Шаг 1: Адрес -->
-          <div class="card form-section">
-            <h3>1. Куда приехать мастеру?</h3>
-            <div class="address-grid">
-              <div class="form-group">
-                <label>Корпус ЖК «Домашний»</label>
-                <div class="custom-select" id="building-dropdown">
-                  <button type="button" class="custom-select-trigger" id="building-trigger" onclick="toggleBuildingDropdown()">
-                    <span id="building-selected-text">Корпус 1 (ул. Донецкая, д. 30, к. 1)</span>
-                    <span class="select-arrow">▾</span>
-                  </button>
-                  <div class="custom-select-options hidden" id="building-options">
-                    <div class="custom-option active" data-value="korpus-1" onclick="selectBuilding('korpus-1', 'Корпус 1 (ул. Донецкая, д. 30, к. 1)')">Корпус 1 (ул. Донецкая, д. 30, к. 1)</div>
-                    <div class="custom-option" data-value="korpus-2" onclick="selectBuilding('korpus-2', 'Корпус 2 (ул. Донецкая, д. 30, к. 2)')">Корпус 2 (ул. Донецкая, д. 30, к. 2)</div>
-                    <div class="custom-option" data-value="korpus-3" onclick="selectBuilding('korpus-3', 'Корпус 3 (ул. Донецкая, д. 30, к. 3)')">Корпус 3 (ул. Донецкая, д. 30, к. 3)</div>
-                    <div class="custom-option" data-value="korpus-4" onclick="selectBuilding('korpus-4', 'Корпус 4 (ул. Донецкая, д. 30, к. 4)')">Корпус 4 (ул. Донецкая, д. 30, к. 4)</div>
+            <!-- 1. Адрес -->
+            <div class="card form-section">
+              <h3>1. Куда приехать мастеру?</h3>
+              <div class="address-grid">
+                <div class="form-group">
+                  <label>Корпус ЖК «Домашний»</label>
+                  <div class="custom-select" id="building-dropdown">
+                    <button type="button" class="custom-select-trigger" id="building-trigger" onclick="toggleBuildingDropdown()">
+                      <span id="building-selected-text">Корпус 1 (ул. Донецкая, д. 30, к. 1)</span>
+                      <span class="select-arrow">▾</span>
+                    </button>
+                    <div class="custom-select-options hidden" id="building-options">
+                      <div class="custom-option active" data-value="korpus-1" onclick="selectBuilding('korpus-1', 'Корпус 1 (ул. Донецкая, д. 30, к. 1)')">Корпус 1 (ул. Донецкая, д. 30, к. 1)</div>
+                      <div class="custom-option" data-value="korpus-2" onclick="selectBuilding('korpus-2', 'Корпус 2 (ул. Донецкая, д. 30, к. 2)')">Корпус 2 (ул. Донецкая, д. 30, к. 2)</div>
+                      <div class="custom-option" data-value="korpus-3" onclick="selectBuilding('korpus-3', 'Корпус 3 (ул. Донецкая, д. 30, к. 3)')">Корпус 3 (ул. Донецкая, д. 30, к. 3)</div>
+                      <div class="custom-option" data-value="korpus-4" onclick="selectBuilding('korpus-4', 'Корпус 4 (ул. Донецкая, д. 30, к. 4)')">Корпус 4 (ул. Донецкая, д. 30, к. 4)</div>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="form-group">
-                <label for="apt-input">Квартира</label>
-                <input type="text" inputmode="numeric" id="apt-input" placeholder="145" oninput="clearFieldError('apt-input')">
-                <span class="field-error" id="err-apt-input"></span>
-              </div>
+                <div class="form-group">
+                  <label for="apt-input">Квартира</label>
+                  <input type="text" inputmode="numeric" id="apt-input" placeholder="145" oninput="clearFieldError('apt-input')">
+                  <span class="field-error" id="err-apt-input"></span>
+                </div>
 
-              <div class="form-group">
-                <label for="entrance-input">Подъезд</label>
-                <input type="text" inputmode="numeric" id="entrance-input" placeholder="2" oninput="clearFieldError('entrance-input')">
-                <span class="field-error" id="err-entrance-input"></span>
+                <div class="form-group">
+                  <label for="entrance-input">Подъезд</label>
+                  <input type="text" inputmode="numeric" id="entrance-input" placeholder="2" oninput="clearFieldError('entrance-input')">
+                  <span class="field-error" id="err-entrance-input"></span>
+                </div>
+              </div>
+              <div id="neighbor-status-banner" class="status-banner"></div>
+            </div>
+
+            <!-- 2. Услуги -->
+            <div class="card form-section">
+              <h3>2. Выберите услуги</h3>
+              <div id="services-list" class="services-list"></div>
+              <span class="field-error" id="err-services"></span>
+            </div>
+
+            <!-- 3. Время -->
+            <div class="card form-section">
+              <h3>3. Удобное время визита</h3>
+              <p class="small-note">Слоты, занятые соседями, уже отмечены — мастер не опоздает из-за накладок.</p>
+              <div id="slots-grid" class="slots-grid"></div>
+              <span class="field-error" id="err-slot"></span>
+            </div>
+
+            <!-- 4. Контакты -->
+            <div class="card form-section">
+              <h3>4. Ваши данные</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="client-name">Имя и фамилия</label>
+                  <input type="text" id="client-name" placeholder="Иван Петров" oninput="clearFieldError('client-name')">
+                  <span class="field-error" id="err-client-name"></span>
+                </div>
+                <div class="form-group">
+                  <label for="client-phone">Телефон для связи</label>
+                  <input type="tel" id="client-phone" placeholder="+7 (999) 123-45-67" oninput="clearFieldError('client-phone')">
+                  <span class="field-error" id="err-client-phone"></span>
+                </div>
               </div>
             </div>
-            <div id="neighbor-status-banner" class="status-banner"></div>
           </div>
 
-          <!-- Шаг 2: Перечень услуг -->
-          <div class="card form-section">
-            <h3>2. Выберите услуги</h3>
-            <div id="services-list" class="services-list"></div>
-            <span class="field-error" id="err-services"></span>
-          </div>
-
-          <!-- Шаг 3: Временной слот -->
-          <div class="card form-section">
-            <h3>3. Удобное время визита</h3>
-            <p class="small-note">Слоты, занятые соседями, уже отмечены — мастер не опоздает из-за накладок.</p>
-            <div id="slots-grid" class="slots-grid"></div>
-            <span class="field-error" id="err-slot"></span>
-          </div>
-
-          <!-- Шаг 4: Контакты -->
-          <div class="card form-section">
-            <h3>4. Ваши данные</h3>
-            <div class="form-row">
-              <div class="form-group">
-                <label for="client-name">Имя и фамилия</label>
-                <input type="text" id="client-name" placeholder="Иван Петров" oninput="clearFieldError('client-name')">
-                <span class="field-error" id="err-client-name"></span>
-              </div>
-              <div class="form-group">
-                <label for="client-phone">Телефон для связи</label>
-                <input type="tel" id="client-phone" placeholder="+7 (999) 123-45-67" oninput="clearFieldError('client-phone')">
-                <span class="field-error" id="err-client-phone"></span>
-              </div>
-            </div>
+          <!-- ШАГ 2: Выбор мастеров -->
+          <div id="order-step-masters" class="hidden">
+            <button type="button" class="btn-back" onclick="backToOrderForm()">← Изменить услуги или адрес</button>
+            <h2>Выберите мастеров</h2>
+            <p class="muted">
+              У мастеров с пометкой «Уже едет» уже есть заказы от соседей — на них сразу действует скидка.
+            </p>
+            <div id="masters-selection-container" class="masters-selection-container"></div>
           </div>
         </div>
 
-        <!-- Правая колонка: Авторасчет цены -->
+        <!-- Правая колонка: Расчёт -->
         <aside class="order-sidebar">
           <div class="card summary-card">
             <h3>Расчёт стоимости</h3>
@@ -328,7 +343,7 @@
               Отдельная оплата только за свой заказ. Если присоединятся ещё соседи, цена пересчитается автоматически.
             </p>
 
-            <button id="submit-order-btn" class="btn btn-primary btn-full" onclick="submitOrder()">Подтвердить запись</button>
+            <button id="submit-order-btn" class="btn btn-primary btn-full" onclick="submitOrder()">Подобрать мастеров</button>
           </div>
         </aside>
       </div>
@@ -359,7 +374,7 @@
           </div>
           <div class="form-group">
             <label for="reg-address">Адрес проживания (ЖК, корпус, квартира)</label>
-            <input type="text" id="reg-address" value="ЖК «Домашний», Корпус 1, кв. " required>
+            <input type="text" id="reg-address" value="ЖК «Домашний», Корпус 1, под. 2, кв. " required>
           </div>
 
           <div class="auth-actions">
@@ -375,7 +390,7 @@
             <div class="pill" style="margin-bottom: 8px;">Профиль жителя</div>
             <h2 id="user-display-name">Алексей Смирнов</h2>
             <p class="muted" id="user-display-meta">+7 (900) 000-00-00 • smirnov@mail.ru</p>
-            <p class="address-tag" id="user-display-address">📍 ЖК «Домашний», Корпус 1, кв. 84</p>
+            <p class="address-tag" id="user-display-address">📍 ЖК «Домашний», Корпус 1, под. 2, кв. 84</p>
           </div>
           <button class="btn btn-outline" onclick="logoutUser()">Выйти</button>
         </div>
