@@ -1,379 +1,334 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Заодно — бытовые услуги вместе с соседями | ЖК «Домашний»</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%238CD3CD'/%3E%3Cpath d='M0 58 C 30 68, 65 32, 100 44 L 100 100 L 0 100 Z' fill='%232A9D94'/%3E%3Cpath d='M0 54 C 30 64, 65 28, 100 40' stroke='%23FFFFFF' stroke-width='6' fill='none'/%3E%3C/svg%3E">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Совместные выезды мастеров в ЖК «Домашний». Выберите бытовые услуги, время визита и получите скидку до 20%.">
+  <title>Заодно — бытовые услуги в ЖК «Домашний»</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CclipPath id='corners'%3E%3Crect width='100' height='100' rx='24'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23corners)'%3E%3Crect width='100' height='100' fill='%238cd3cd'/%3E%3Cpath d='M0 58C30 68 65 32 100 44V100H0Z' fill='%232a9d94'/%3E%3Cpath d='M0 54C30 64 65 28 100 40' stroke='white' stroke-width='5' fill='none'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- Шапка -->
   <header class="header">
     <div class="container header-inner">
-      <div class="logo" onclick="switchTab('home')" role="button" tabindex="0" aria-label="На главную Заодно">
-        <svg width="36" height="36" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <rect width="100" height="100" rx="24" fill="#8CD3CD"/>
-          <path d="M0 58 C 30 68, 65 32, 100 44 L 100 100 L 0 100 Z" fill="#2A9D94"/>
-          <path d="M0 54 C 30 64, 65 28, 100 40" stroke="#FFFFFF" stroke-width="5" fill="none"/>
-        </svg>
-        <div>
-          <span class="logo-title">Заодно</span>
-          <span class="logo-badge">ЖК «Домашний»</span>
-        </div>
-      </div>
+      <button type="button" class="brand" onclick="switchTab('home')" aria-label="Заодно — на главную">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">заодно</span>
+      </button>
 
       <nav class="nav" aria-label="Основная навигация">
-        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Главная</button>
-        <button class="nav-btn" data-tab="order" onclick="switchTab('order')">Заказать услуги</button>
-        <button class="nav-btn nav-btn-master" data-tab="master" onclick="switchTab('master')">Кабинет мастера</button>
+        <button type="button" class="nav-btn active" data-tab="home" aria-controls="tab-home" aria-current="page" onclick="switchTab('home')">Главная</button>
+        <button type="button" class="nav-btn" data-tab="order" aria-controls="tab-order" onclick="switchTab('order')">Заказать</button>
+        <button type="button" class="nav-btn" data-tab="master" aria-controls="tab-master" onclick="switchTab('master')">Мастерам</button>
       </nav>
 
       <div class="header-actions">
-        <!-- Переключатель языка -->
-        <button type="button" id="lang-toggle" class="lang-toggle" onclick="toggleLanguage()" aria-label="Сменить язык">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <line x1="2" y1="12" x2="22" y2="12"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
+        <button type="button" id="lang-toggle" class="icon-btn lang-toggle" onclick="toggleLanguage()" aria-label="Switch to English" title="Switch to English">
           <span id="lang-label">RU</span>
         </button>
-
-        <!-- Переключатель темы -->
-        <button type="button" id="theme-toggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Переключить тему">
-          <span class="theme-thumb">
-            <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-            <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          </span>
+        <button type="button" id="theme-toggle" class="icon-btn theme-toggle" onclick="toggleTheme()" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 14.1A9 9 0 0 1 9.9 3.1a9 9 0 1 0 11 11Z"/></svg>
         </button>
-
-        <!-- Профиль -->
-        <button type="button" id="header-profile-btn" class="profile-chip nav-btn" data-tab="profile" onclick="switchTab('profile')">
+        <button type="button" id="header-profile-btn" class="profile-chip nav-btn" data-tab="profile" aria-controls="tab-profile" aria-label="Личный кабинет" onclick="switchTab('profile')">
           <span class="profile-chip-label">Личный кабинет</span>
-          <span class="profile-chip-avatar" id="header-profile-avatar">↗</span>
+          <span class="profile-chip-avatar" id="header-profile-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 19a7 7 0 0 1 14 0"/></svg>
+            <span class="profile-initial"></span>
+          </span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="container main-content">
-
-    <!-- ВКЛАДКА 1: ГЛАВНАЯ -->
-    <section id="tab-home" class="tab-content active">
+    <section id="tab-home" class="tab-content active" aria-labelledby="home-title">
       <div class="hero">
         <div class="hero-text">
-          <div class="pill">ЖК «Домашний» • 150+ жителей уже экономят</div>
-          <h1>Бытовые услуги со скидкой до 20%, когда мастер едет к соседям</h1>
-          <p class="hero-subtitle">
-            Мы объединяем небольшие заявки жителей вашего корпуса в один выезд мастера. 
-            Исполнитель не тратит время на дорогу и рекламу — а вы экономите без самостоятельного сбора соседей и лишних переписок.
-          </p>
+          <p class="location"><span class="location-pin" aria-hidden="true"></span><span>ЖК «Домашний» · Донецкая, 30</span></p>
+          <h1 id="home-title">
+            <span>Мастер едет</span>
+            <em>к соседям.</em>
+            <span>Вам дешевле.</span>
+          </h1>
+          <p class="hero-subtitle">Собираем заказы соседей на один выезд мастера. Вы выбираете своё время и экономите до 20%.</p>
           <div class="hero-actions">
-            <button class="btn btn-primary" onclick="switchTab('order')">Выбрать услуги и рассчитать цену</button>
-            <a href="#active-visits" class="btn btn-outline">Смотреть выезды в ЖК</a>
+            <button type="button" class="btn btn-primary hero-button" onclick="switchTab('order')">
+              <span>Выбрать услуги</span>
+              <span class="action-arrow" aria-hidden="true">↗</span>
+            </button>
+            <a href="#active-visits" class="text-link"><span>Ближайшие выезды</span><span class="link-arrow" aria-hidden="true">↓</span></a>
           </div>
         </div>
 
-        <div class="hero-card">
-          <div class="example-label">Пример выгоды в вашем корпусе</div>
-          <h3>Мойка окон + регулировка</h3>
-          <div class="price-compare">
-            <div class="price-col">
-              <span class="muted">Обычный вызов</span>
-              <div class="old-price">3 200 ₽</div>
+        <div class="hero-visual">
+          <div class="hero-photo"></div>
+          <div class="hero-card">
+            <p class="example-label">Пример расчёта</p>
+            <h2>Мойка окон</h2>
+            <div class="hero-prices">
+              <div>
+                <span class="old-price">3 200 ₽</span>
+                <strong class="new-price">2 560 ₽</strong>
+              </div>
+              <span class="discount-stamp">−20%</span>
             </div>
-            <div class="arrow" aria-hidden="true">→</div>
-            <div class="price-col">
-              <span class="accent-text">С 3 соседями (-20%)</span>
-              <div class="new-price">2 560 ₽</div>
-            </div>
-          </div>
-          <p class="small-note">Каждый заказывает удобное время и оплачивает только свой чек. Если соседи не наберутся — мастер всё равно приедет по обычной цене.</p>
-        </div>
-      </div>
-
-      <!-- Как это работает -->
-      <div class="section-block">
-        <h2>Как работает «Заодно»</h2>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-top">
-              <span class="step-pill">Шаг 01</span>
-              <span class="step-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-              </span>
-            </div>
-            <h3>Выберите услугу и корпус</h3>
-            <p>Отметьте нужные задачи — от мелкого ремонта до химчистки. Система сразу покажет, едет ли мастер в ваш дом.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-top">
-              <span class="step-pill">Шаг 02</span>
-              <span class="step-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </span>
-            </div>
-            <h3>Присоединитесь к выезду</h3>
-            <p>Выберите свободный временной слот. Не нужно ни с кем договариваться в домовом чате — сервис всё распределит сам.</p>
-          </div>
-
-          <div class="step-card">
-            <div class="step-top">
-              <span class="step-pill">Шаг 03</span>
-              <span class="step-icon" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
-              </span>
-            </div>
-            <h3>Получите скидку до 20%</h3>
-            <p>Чем больше соседей в одном выезде, тем ниже цена для каждого. Оплата — строго за свой заказ после выполнения.</p>
+            <p class="hero-card-note">С тремя соседями</p>
           </div>
         </div>
       </div>
 
-      <!-- Ближайшие выезды в ЖК -->
-      <div class="section-block" id="active-visits">
+      <section class="section-block visits-section" id="active-visits" aria-labelledby="visits-title">
         <div class="section-head">
-          <div>
-            <h2>Ближайшие выезды в ЖК «Домашний»</h2>
-            <p class="muted">Присоединитесь к уже запланированному визиту мастера, чтобы сразу зафиксировать скидку</p>
-          </div>
+          <h2 id="visits-title">Ближайшие выезды</h2>
+          <p class="muted">Найдите свой корпус и присоединитесь к визиту мастера.</p>
         </div>
         <div id="visits-grid" class="visits-grid"></div>
-      </div>
+      </section>
 
-      <!-- Карусель мастеров и отзывов -->
-      <div class="section-block">
-        <div class="carousel-header">
+      <section class="section-block how-section" aria-labelledby="how-title">
+        <div class="section-head">
+          <h2 id="how-title">Как работает «Заодно»</h2>
+        </div>
+        <ol class="steps-grid">
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number" aria-hidden="true">01</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>Выберите услугу и корпус</h3>
+            <p>Укажите, что нужно сделать дома. Покажем, запланирован ли выезд мастера в ваш корпус.</p>
+          </li>
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number" aria-hidden="true">02</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>Запишитесь на своё время</h3>
+            <p>Выберите свободный час. Мастер посетит каждую квартиру по отдельной записи.</p>
+          </li>
+          <li class="step-card">
+            <div class="step-top">
+              <span class="step-number" aria-hidden="true">03</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+            </div>
+            <h3>Оплатите свой заказ</h3>
+            <p>Чем больше заявок в выезде, тем ниже цена. Вы платите после работы и только за свои услуги.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section-block reviews-section" aria-labelledby="reviews-title">
+        <div class="section-head reviews-heading">
           <div>
-            <h2>Проверенные мастера и отзывы соседей</h2>
-            <p class="muted">Все исполнители проходят проверку документов и работают по фиксированному прайсу.</p>
+            <h2 id="reviews-title">Что говорят соседи</h2>
+            <p>Отзывы о мастерах, которые уже работали в ЖК «Домашний».</p>
+          </div>
+          <div class="reviews-navigation">
+            <p class="review-position" aria-hidden="true"><span id="review-number">01</span><span id="review-total">05</span></p>
+            <div class="carousel-controls">
+              <button type="button" class="carousel-btn" id="reviews-prev" aria-controls="reviews-viewport" aria-label="Предыдущий отзыв"><span aria-hidden="true">←</span></button>
+              <button type="button" class="carousel-btn carousel-toggle" id="reviews-pause" aria-controls="reviews-viewport" aria-label="Автопрокрутка отзывов" aria-pressed="false" title="Автопрокрутка отзывов"><span aria-hidden="true"></span></button>
+              <button type="button" class="carousel-btn" id="reviews-next" aria-controls="reviews-viewport" aria-label="Следующий отзыв"><span aria-hidden="true">→</span></button>
+            </div>
           </div>
         </div>
-
-        <div class="carousel-viewport" id="reviews-viewport">
+        <div class="carousel-viewport" id="reviews-viewport" tabindex="0" role="group" aria-labelledby="reviews-title">
           <div id="reviews-track" class="carousel-track"></div>
         </div>
-      </div>
+      </section>
 
-      <!-- FAQ -->
-      <div class="section-block" id="faq-section">
-        <h2>Частые вопросы</h2>
-        <div class="faq-list">
-          <div class="faq-item">
-            <button type="button" class="faq-question" onclick="toggleFaq(this)">
-              <span>Что произойдёт, если соседи не наберутся?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <p>Ваш выезд всё равно состоится в выбранное время — просто по обычной базовой цене. Вы заранее видите её при оформлении заказа, а скидка становится приятным бонусом при подключении соседей.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" onclick="toggleFaq(this)">
-              <span>Когда фиксируется итоговая скидка и нужно ли платить заранее?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <p>Предоплата не требуется. Набор соседей закрывается за 12 часов до выезда: в этот момент фиксируется максимальная скидка, и вы получаете уведомление с итоговой суммой. Оплата — только после выполнения работы.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" onclick="toggleFaq(this)">
-              <span>Нужно ли передавать деньги соседям или общаться с ними?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <p>Нет. Каждый житель оформляет и оплачивает только свой заказ. Контакты и номера квартир не передаются другим участникам выезда.</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" onclick="toggleFaq(this)">
-              <span>Можно ли бесплатно отменить или перенести заказ?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <p>Да, отменить или перенести визит можно бесплатно не позднее чем за 12 часов до начала выезда в личном кабинете.</p>
-              </div>
-            </div>
-          </div>
+      <section class="section-block faq-section" id="faq-section" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title">Частые вопросы</h2>
         </div>
-      </div>
+        <div class="faq-list">
+          <details class="faq-item" name="visit-faq">
+            <summary class="faq-question">
+              <span>Что произойдёт, если соседи не наберутся?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Мастер всё равно приедет в выбранное время по базовой цене. Вы увидите её при оформлении заказа.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="visit-faq">
+            <summary class="faq-question">
+              <span>Когда фиксируется скидка и нужно ли платить заранее?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Скидка фиксируется за 12 часов до выезда. Вы оплачиваете свой заказ после выполнения работы.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="visit-faq">
+            <summary class="faq-question">
+              <span>Нужно ли договариваться с соседями?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Каждый житель оформляет и оплачивает свой заказ. Мастер получает адрес квартиры для визита.</p>
+            </div>
+          </details>
+          <details class="faq-item" name="visit-faq">
+            <summary class="faq-question">
+              <span>Можно ли отменить или перенести заказ?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">
+              <p>Да, в течение всего периода до закрытия записи. Запись закрывается за 12 часов до начала выезда.</p>
+            </div>
+          </details>
+        </div>
+      </section>
     </section>
 
-    <!-- ВКЛАДКА 2: ЗАКАЗ УСЛУГ -->
-    <section id="tab-order" class="tab-content">
+    <section id="tab-order" class="tab-content" aria-label="Заказать услуги">
       <div class="order-layout">
         <div class="order-main">
-          <!-- ШАГ 1: Параметры заказа -->
           <div id="order-step-form">
-            <h2>Оформление совместного выезда</h2>
-            <p class="muted">Укажите корпус, отметьте нужные услуги и выберите удобное время.</p>
+            <div class="page-heading">
+              <h1>Заказать услуги</h1>
+              <p class="muted">Укажите корпус, отметьте нужные услуги и выберите удобное время.</p>
+            </div>
 
-            <!-- 1. Адрес -->
             <div class="card form-section">
-              <h3>1. Куда приехать мастеру?</h3>
+              <h2>1. Куда приехать мастеру?</h2>
               <div class="address-grid">
                 <div class="form-group">
-                  <label>Корпус ЖК «Домашний»</label>
-                  <div class="custom-select" id="building-dropdown">
-                    <button type="button" class="custom-select-trigger" id="building-trigger" onclick="toggleBuildingDropdown()">
-                      <span id="building-selected-text">Корпус 1 (ул. Донецкая, д. 30, к. 1)</span>
-                      <span class="select-arrow">▾</span>
-                    </button>
-                    <div class="custom-select-options hidden" id="building-options">
-                      <div class="custom-option active" data-value="korpus-1" onclick="selectBuilding('korpus-1', 'Корпус 1 (ул. Донецкая, д. 30, к. 1)')">Корпус 1 (ул. Донецкая, д. 30, к. 1)</div>
-                      <div class="custom-option" data-value="korpus-2" onclick="selectBuilding('korpus-2', 'Корпус 2 (ул. Донецкая, д. 30, к. 2)')">Корпус 2 (ул. Донецкая, д. 30, к. 2)</div>
-                      <div class="custom-option" data-value="korpus-3" onclick="selectBuilding('korpus-3', 'Корпус 3 (ул. Донецкая, д. 30, к. 3)')">Корпус 3 (ул. Донецкая, д. 30, к. 3)</div>
-                      <div class="custom-option" data-value="korpus-4" onclick="selectBuilding('korpus-4', 'Корпус 4 (ул. Донецкая, д. 30, к. 4)')">Корпус 4 (ул. Донецкая, д. 30, к. 4)</div>
-                    </div>
+                  <label for="building-select">Корпус ЖК «Домашний»</label>
+                  <div class="select-wrap">
+                    <select id="building-select" onchange="selectBuilding(this.value)">
+                      <option value="korpus-1">Корпус 1 · Донецкая, 30 к. 1</option>
+                      <option value="korpus-2">Корпус 2 · Донецкая, 30 к. 2</option>
+                      <option value="korpus-3">Корпус 3 · Донецкая, 30 к. 3</option>
+                      <option value="korpus-4">Корпус 4 · Донецкая, 30 к. 4</option>
+                    </select>
                   </div>
                 </div>
 
                 <div class="form-group">
                   <label for="apt-input">Квартира</label>
-                  <input type="text" inputmode="numeric" id="apt-input" placeholder="145" oninput="clearFieldError('apt-input')">
+                  <input type="text" inputmode="numeric" id="apt-input" placeholder="145" aria-describedby="err-apt-input" oninput="clearFieldError('apt-input')">
                   <span class="field-error" id="err-apt-input"></span>
                 </div>
 
                 <div class="form-group">
                   <label for="entrance-input">Подъезд</label>
-                  <input type="text" inputmode="numeric" id="entrance-input" placeholder="2" oninput="clearFieldError('entrance-input')">
+                  <input type="text" inputmode="numeric" id="entrance-input" placeholder="2" aria-describedby="err-entrance-input" oninput="clearFieldError('entrance-input')">
                   <span class="field-error" id="err-entrance-input"></span>
                 </div>
               </div>
               <div id="neighbor-status-banner" class="status-banner"></div>
             </div>
 
-            <!-- 2. Услуги -->
             <div class="card form-section">
-              <h3>2. Выберите услуги</h3>
+              <h2>2. Выберите услуги</h2>
               <div id="services-list" class="services-list"></div>
               <span class="field-error" id="err-services"></span>
             </div>
 
-            <!-- 3. Время -->
             <div class="card form-section">
-              <h3>3. Удобное время визита</h3>
-              <p class="small-note">Слоты, занятые соседями, уже отмечены — мастер не опоздает из-за накладок.</p>
+              <h2>3. Удобное время визита</h2>
+              <p class="small-note">Выберите один из свободных слотов.</p>
               <div id="slots-grid" class="slots-grid"></div>
               <span class="field-error" id="err-slot"></span>
             </div>
 
-            <!-- 4. Контакты -->
             <div class="card form-section">
-              <h3>4. Ваши данные</h3>
+              <h2>4. Ваши данные</h2>
               <div class="form-row">
                 <div class="form-group">
                   <label for="client-name">Имя и фамилия</label>
-                  <input type="text" id="client-name" placeholder="Иван Петров" oninput="clearFieldError('client-name')">
+                  <input type="text" id="client-name" autocomplete="name" placeholder="Иван Петров" aria-describedby="err-client-name" oninput="clearFieldError('client-name')">
                   <span class="field-error" id="err-client-name"></span>
                 </div>
                 <div class="form-group">
                   <label for="client-phone">Телефон для связи</label>
-                  <input type="tel" id="client-phone" placeholder="+7 (999) 123-45-67" oninput="clearFieldError('client-phone')">
+                  <input type="tel" id="client-phone" autocomplete="tel" placeholder="+7 (999) 123-45-67" aria-describedby="err-client-phone" oninput="clearFieldError('client-phone')">
                   <span class="field-error" id="err-client-phone"></span>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- ШАГ 2: Выбор мастеров -->
           <div id="order-step-masters" class="hidden">
             <button type="button" class="btn-back" onclick="backToOrderForm()">← Изменить услуги или адрес</button>
-            <h2>Выберите мастеров</h2>
-            <p class="muted">
-              У мастеров с пометкой «Уже едет» уже есть заказы от соседей — на них сразу действует скидка.
-            </p>
+            <div class="page-heading">
+              <h1>Выберите мастеров</h1>
+              <p class="muted">У мастеров с пометкой «Уже едет» уже есть заказы от соседей — на них сразу действует скидка.</p>
+            </div>
             <div id="masters-selection-container" class="masters-selection-container"></div>
           </div>
         </div>
 
-        <!-- Правая колонка: Расчёт -->
-        <aside class="order-sidebar">
+        <aside class="order-sidebar" aria-labelledby="summary-title">
           <div class="card summary-card">
-            <h3>Расчёт стоимости</h3>
-
+            <h2 id="summary-title">Расчёт стоимости</h2>
             <div class="discount-tracker">
               <div class="tracker-header">
-                <span>Участников в выезде:</span>
+                <span>Участников в выезде</span>
                 <strong id="summary-neighbors">1</strong>
               </div>
-              <div class="progress-bar">
+              <div class="progress-bar" aria-hidden="true">
                 <div id="discount-progress" class="progress-fill" style="width: 25%"></div>
               </div>
               <div class="tracker-steps">
-                <span>1: 0%</span>
-                <span>2: -10%</span>
-                <span>3: -15%</span>
-                <span>4+: -20%</span>
+                <span>1 · 0%</span>
+                <span>2 · −10%</span>
+                <span>3 · −15%</span>
+                <span>4+ · −20%</span>
               </div>
             </div>
 
             <div id="summary-selected-list" class="summary-selected-list"></div>
-
             <div class="summary-lines">
               <div class="summary-line">
-                <span>Обычная цена:</span>
+                <span>Обычная цена</span>
                 <span id="summary-base-price">0 ₽</span>
               </div>
               <div class="summary-line accent-text">
-                <span>Скидка за соседей (<span id="summary-discount-pct">0</span>%):</span>
+                <span><span>Скидка за соседей</span> (<span id="summary-discount-pct">0</span>%)</span>
                 <span id="summary-discount-rub">0 ₽</span>
               </div>
               <div class="summary-line total">
-                <span>Итого к оплате:</span>
-                <span id="summary-final-price">0 ₽</span>
+                <span>К оплате</span>
+                <strong id="summary-final-price" aria-live="polite">0 ₽</strong>
               </div>
             </div>
 
-            <p class="small-note">
-              Отдельная оплата только за свой заказ. Если присоединятся ещё соседи, цена пересчитается автоматически.
-            </p>
-
-            <button id="submit-order-btn" class="btn btn-primary btn-full" onclick="submitOrder()">Подобрать мастеров</button>
+            <p class="small-note">Оплата после работы. Если присоединятся ещё соседи, цена пересчитается автоматически.</p>
+            <button type="button" id="submit-order-btn" class="btn btn-primary btn-full" onclick="submitOrder()">Подобрать мастеров</button>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 3: ПРОФИЛЬ ЖИТЕЛЯ -->
-    <section id="tab-profile" class="tab-content">
+    <section id="tab-profile" class="tab-content" aria-label="Личный кабинет">
       <div id="profile-guest" class="card auth-card">
-        <h2>Личный кабинет жителя</h2>
-        <p class="muted">
-          Зарегистрируйтесь, чтобы получать уведомления о выездах мастеров в ваш корпус ЖК «Домашний» и отслеживать рост скидки.
-        </p>
+        <div class="page-heading">
+          <h1>Кабинет жителя</h1>
+          <p class="muted">Войдите, чтобы посмотреть свои выезды и итоговую стоимость.</p>
+        </div>
 
         <form id="register-form" onsubmit="handleRegister(event)">
           <div class="form-group">
             <label for="reg-name">Имя и фамилия</label>
-            <input type="text" id="reg-name" placeholder="Например: Алексей Смирнов" required>
+            <input type="text" id="reg-name" autocomplete="name" placeholder="Например: Алексей Смирнов" required>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="reg-phone">Телефон</label>
-              <input type="tel" id="reg-phone" placeholder="+7 (999) 000-00-00" required>
+              <input type="tel" id="reg-phone" autocomplete="tel" placeholder="+7 (999) 000-00-00" required>
             </div>
             <div class="form-group">
               <label for="reg-email">Электронная почта</label>
-              <input type="email" id="reg-email" placeholder="example@mail.ru" required>
+              <input type="email" id="reg-email" autocomplete="email" placeholder="example@mail.ru" required>
             </div>
           </div>
           <div class="form-group">
-            <label for="reg-address">Адрес проживания (ЖК, корпус, квартира)</label>
+            <label for="reg-address">Адрес проживания</label>
             <input type="text" id="reg-address" value="ЖК «Домашний», Корпус 1, под. 2, кв. " required>
           </div>
 
@@ -387,119 +342,103 @@
       <div id="profile-user" class="profile-dashboard hidden">
         <div class="card profile-header-card">
           <div>
-            <div class="pill" style="margin-bottom: 8px;">Профиль жителя</div>
-            <h2 id="user-display-name">Алексей Смирнов</h2>
-            <p class="muted" id="user-display-meta">+7 (900) 000-00-00 • smirnov@mail.ru</p>
-            <p class="address-tag" id="user-display-address">📍 ЖК «Домашний», Корпус 1, под. 2, кв. 84</p>
+            <p class="context-label">Профиль жителя</p>
+            <h1 id="user-display-name">Алексей Смирнов</h1>
+            <p class="muted" id="user-display-meta">+7 (900) 000-00-00 · smirnov@mail.ru</p>
+            <p class="address-tag" id="user-display-address">ЖК «Домашний», Корпус 1, под. 2, кв. 84</p>
           </div>
-          <button class="btn btn-outline" onclick="logoutUser()">Выйти</button>
+          <button type="button" class="btn btn-outline" onclick="logoutUser()">Выйти</button>
         </div>
 
-        <div class="section-block">
-          <h3>Мои совместные выезды</h3>
+        <div class="section-block dashboard-section">
+          <h2>Мои совместные выезды</h2>
           <div id="user-orders-list" class="orders-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- ВКЛАДКА 4: КАБИНЕТ МАСТЕРА -->
-    <section id="tab-master" class="tab-content">
+    <section id="tab-master" class="tab-content" aria-labelledby="master-title">
       <div class="card master-banner">
         <div>
-          <div class="pill" style="margin-bottom: 8px;">Кабинет исполнителя</div>
-          <h2>Пакетный выезд: ЖК «Домашний», Корпус 1</h2>
-          <p class="muted">Суббота, 19 декабря • Все заказы в одном доме — 0 минут на дорогу между клиентами и 0 ₽ на рекламу.</p>
+          <p class="context-label">Кабинет мастера</p>
+          <h1 id="master-title">Выезд в корпус 1</h1>
+          <p class="muted">Суббота, 19 декабря · ЖК «Домашний»</p>
         </div>
         <div class="master-stats">
           <div class="stat-box">
-            <span class="small-note">Заказов в пакете</span>
+            <span>В маршруте</span>
             <strong>4 квартиры</strong>
           </div>
           <div class="stat-box">
-            <span class="small-note">Занятость</span>
+            <span>Занятость</span>
             <strong>~3,5 часа</strong>
           </div>
           <div class="stat-box">
-            <span class="small-note">Выручка мастера</span>
-            <strong class="accent-text">9 120 ₽</strong>
+            <span>Выручка мастера</span>
+            <strong>9 120 ₽</strong>
           </div>
         </div>
       </div>
 
-      <div class="section-block">
-        <h3>Маршрутный лист по корпусу</h3>
-        <div class="orders-list">
-          <div class="order-history-card">
+      <div class="section-block dashboard-section">
+        <h2>Маршрут по корпусу</h2>
+        <div class="orders-list route-list">
+          <article class="order-history-card">
+            <time class="route-time" datetime="10:00">10:00 — 10:45</time>
             <div>
-              <span class="visit-badge">10:00 — 10:45</span>
-              <h4 style="margin-top: 8px;">Мойка окон (стандартная квартира)</h4>
-              <div class="visit-meta">Корпус 1, подъезд 1, кв. 42 • Скидка клиента -20%</div>
+              <h3>Мойка окон (стандартная квартира)</h3>
+              <p class="visit-meta">Корпус 1, подъезд 1, кв. 42 • Скидка клиента -20%</p>
             </div>
             <div class="master-price">2 560 ₽</div>
-          </div>
-
-          <div class="order-history-card">
+          </article>
+          <article class="order-history-card">
+            <time class="route-time" datetime="11:30">11:30 — 12:15</time>
             <div>
-              <span class="visit-badge">11:30 — 12:15</span>
-              <h4 style="margin-top: 8px;">Мойка окон (стандартная квартира)</h4>
-              <div class="visit-meta">Корпус 1, подъезд 1, кв. 68 (этажом выше) • Скидка клиента -20%</div>
+              <h3>Мойка окон (стандартная квартира)</h3>
+              <p class="visit-meta">Корпус 1, подъезд 1, кв. 68 (этажом выше) • Скидка клиента -20%</p>
             </div>
             <div class="master-price">2 560 ₽</div>
-          </div>
-
-          <div class="order-history-card">
+          </article>
+          <article class="order-history-card">
+            <time class="route-time" datetime="13:00">13:00 — 13:45</time>
             <div>
-              <span class="visit-badge">13:00 — 13:45</span>
-              <h4 style="margin-top: 8px;">Мойка окон + регулировка</h4>
-              <div class="visit-meta">Корпус 1, подъезд 2, кв. 112 • Скидка клиента -20%</div>
+              <h3>Мойка окон + регулировка</h3>
+              <p class="visit-meta">Корпус 1, подъезд 2, кв. 112 • Скидка клиента -20%</p>
             </div>
             <div class="master-price">2 560 ₽</div>
-          </div>
-
-          <div class="order-history-card">
+          </article>
+          <article class="order-history-card">
+            <time class="route-time" datetime="15:00">15:00 — 15:40</time>
             <div>
-              <span class="visit-badge">15:00 — 15:40</span>
-              <h4 style="margin-top: 8px;">Муж на час (мелкий ремонт)</h4>
-              <div class="visit-meta">Корпус 1, подъезд 2, кв. 145 • Скидка клиента -20%</div>
+              <h3>Муж на час (мелкий ремонт)</h3>
+              <p class="visit-meta">Корпус 1, подъезд 2, кв. 145 • Скидка клиента -20%</p>
             </div>
             <div class="master-price">1 440 ₽</div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Футер -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-brand" onclick="switchTab('home')" role="button" tabindex="0">
-        <svg width="30" height="30" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-          <rect width="100" height="100" rx="24" fill="#8CD3CD"/>
-          <path d="M0 58 C 30 68, 65 32, 100 44 L 100 100 L 0 100 Z" fill="#2A9D94"/>
-          <path d="M0 54 C 30 64, 65 28, 100 40" stroke="#FFFFFF" stroke-width="5" fill="none"/>
-        </svg>
-        <div>
-          <span class="footer-title">Заодно</span>
-          <span class="footer-sub">ЖК «Домашний»</span>
-        </div>
+      <div>
+        <button type="button" class="brand" onclick="switchTab('home')" aria-label="Заодно — на главную">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">заодно</span>
+        </button>
+        <p class="footer-sub">Сервис для жителей ЖК «Домашний»</p>
       </div>
-
       <nav class="footer-links" aria-label="Полезные ссылки">
-        <a href="#" onclick="switchTab('home'); return false;">Главная</a>
-        <a href="#" onclick="switchTab('order'); return false;">Заказать услуги</a>
-        <a href="#" onclick="goToFaq(); return false;">Частые вопросы</a>
-        <a href="#" onclick="switchTab('master'); return false;">Исполнителям</a>
+        <button type="button" onclick="switchTab('order')">Заказать услуги</button>
+        <button type="button" onclick="goToFaq()">Частые вопросы</button>
+        <button type="button" onclick="switchTab('master')">Мастерам</button>
       </nav>
+      <p class="footer-note">Учебный прототип</p>
     </div>
   </footer>
 
-  <!-- Плавающая кнопка «Наверх» -->
-  <button id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="Наверх">↑</button>
-
-  <!-- Всплывающее уведомление -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="Наверх"><span aria-hidden="true">↑</span></button>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
-
-  <script src="script.js"></script>
 </body>
 </html>
